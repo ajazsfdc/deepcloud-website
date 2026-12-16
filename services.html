@@ -1,0 +1,1073 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Services — Deepcloud</title>
+<meta name="description" content="Salesforce implementation, integrations, mobile apps, portals, health checks, managed services and AI-ready talent.">
+<meta property="og:title" content="Services — Deepcloud">
+<meta property="og:description" content="Salesforce implementation, integrations, mobile apps, portals, health checks, managed services and AI-ready talent.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#05070F">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="site.css">
+<style>
+.sec{padding:56px 0}
+.sv-hero{position:relative;padding:64px 0 32px;overflow:clip;isolation:isolate}
+.isowrap{position:relative;height:470px;perspective:1900px}
+.iso{position:absolute;left:50%;top:72%;width:320px;height:204px;margin:-102px 0 0 -160px;transform-style:preserve-3d;transform:rotateX(58deg) rotateZ(-34deg);animation:isosway 14s ease-in-out infinite alternate}
+@keyframes isosway{from{transform:rotateX(58deg) rotateZ(-40deg)}to{transform:rotateX(58deg) rotateZ(-28deg)}}
+.isowrap:hover .iso,.isowrap:hover .slab{animation-play-state:paused}
+.slab{position:absolute;inset:0;border-radius:20px;transform-style:preserve-3d}
+.slab .edge{position:absolute;inset:0;border-radius:20px;transform:translateZ(-14px);background:rgba(4,10,24,.92)}
+.slab .face{position:absolute;inset:0;border-radius:20px;background-image:linear-gradient(rgba(255,255,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.09) 1px,transparent 1px);background-size:30px 30px}
+.s1 .face{background-color:#152F58;box-shadow:inset 0 0 0 1px rgba(150,200,255,.35)}
+.s2 .face{background-color:rgba(36,104,220,.8);box-shadow:inset 0 0 0 1px rgba(170,215,255,.6),0 0 50px rgba(61,141,255,.45)}
+.s3 .face{background-color:rgba(26,168,210,.78);box-shadow:inset 0 0 0 1px rgba(190,240,255,.65),0 0 50px rgba(47,203,245,.45)}
+.s4 .face{background-color:rgba(242,122,60,.9);box-shadow:inset 0 0 0 1px rgba(255,215,170,.75),0 0 70px rgba(242,122,60,.6)}
+.s2{animation:sb2 7s ease-in-out infinite}.s3{animation:sb3 7s ease-in-out infinite}.s4{animation:sb4 7s ease-in-out infinite}
+@keyframes sb2{0%,100%{transform:translateZ(80px)}50%{transform:translateZ(96px)}}
+@keyframes sb3{0%,100%{transform:translateZ(160px)}50%{transform:translateZ(192px)}}
+@keyframes sb4{0%,100%{transform:translateZ(240px)}50%{transform:translateZ(288px)}}
+.tag{position:absolute;left:20px;bottom:16px;transform-origin:0 100%;transform:rotateZ(34deg) rotateX(-58deg) translateZ(1px);display:flex;flex-direction:column;gap:2px;padding:8px 12px;border-radius:10px;background:rgba(5,10,22,.9);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);white-space:nowrap}
+.tag b{font:600 14px/1.2 Sora,system-ui,sans-serif;color:#F4F7FB}
+.tag small{font:500 10.5px/1.3 "JetBrains Mono",ui-monospace,monospace;color:#B4C2DA}
+.ishadow{position:absolute;left:50%;top:84%;width:440px;height:120px;margin-left:-220px;border-radius:50%;background:radial-gradient(closest-side,rgba(61,141,255,.35),transparent);filter:blur(12px)}
+.srow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(460px,100%),1fr));gap:56px;align-items:center}
+@media (min-width:1060px){.srow.flip>:first-child{order:2}}
+.snum{display:block;font:600 88px/.82 Sora,system-ui,sans-serif;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1px color-mix(in oklab,var(--c) 60%,transparent)}
+.dl{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;width:100%}
+.dl li{display:grid;grid-template-columns:170px minmax(0,1fr);gap:16px;padding:14px 10px;margin:0 -10px;border-top:1px solid rgba(255,255,255,.08);font-size:15px;color:#A9B3C6;border-radius:10px;transition:background-color .25s}
+.dl li:hover{background:rgba(255,255,255,.04)}
+.dl li b{font:600 15px/1.45 Sora,system-ui,sans-serif;color:#F4F6FA}
+@media (max-width:560px){.dl li{grid-template-columns:minmax(0,1fr);gap:4px}}
+.mock-wrap{perspective:1600px}
+.mock{position:relative;border-radius:22px;padding:18px;background:linear-gradient(180deg,#121933,#0A0F20);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),0 50px 100px -40px rgba(0,0,0,.9),0 0 100px -36px var(--c);display:flex;flex-direction:column;gap:14px;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.mock.ml{transform:rotateY(-11deg) rotateX(4deg)}.mock.mr{transform:rotateY(11deg) rotateX(4deg)}
+.mock-wrap:hover .mock{transform:none}
+.mock-h{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.mock-h .mono{font-size:11.5px;letter-spacing:.08em;color:#98A3B8}
+.bars{display:flex;align-items:flex-end;gap:8px;height:128px;padding:12px;border-radius:12px;background:rgba(255,255,255,.03);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.bars i{flex:1;border-radius:5px 5px 0 0;background:linear-gradient(180deg,var(--c),color-mix(in oklab,var(--c) 18%,transparent));transform-origin:50% 100%;animation:bar 5s ease-in-out infinite}
+.bars i:nth-child(1){height:46%}.bars i:nth-child(2){height:64%;animation-delay:-.6s}.bars i:nth-child(3){height:55%;animation-delay:-1.2s}.bars i:nth-child(4){height:80%;animation-delay:-1.8s}.bars i:nth-child(5){height:70%;animation-delay:-2.4s}.bars i:nth-child(6){height:100%;animation-delay:-3s}
+@keyframes bar{0%,100%{transform:scaleY(.72)}50%{transform:scaleY(1)}}
+.pside{display:flex;flex-direction:column;gap:6px}
+.pside span{padding:9px 10px;border-radius:9px;font-size:12px;color:#B8C1D2}
+.pside span.on{background:rgba(147,166,255,.16);color:#F4F6FA;box-shadow:inset 0 0 0 1px rgba(147,166,255,.4)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{padding:9px 13px;border-radius:999px;font:500 12.5px/1 "JetBrains Mono",ui-monospace,monospace;color:#CFE9DC;background:rgba(61,220,151,.1);box-shadow:inset 0 0 0 1px rgba(61,220,151,.35)}
+.cs-frame{position:relative;border-radius:22px;overflow:hidden;background:linear-gradient(180deg,#121933,#0A0F20);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),0 50px 100px -40px rgba(0,0,0,.9),0 0 100px -36px var(--c);transform:rotateY(8deg) rotateX(3deg);transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.mock-wrap:hover .cs-frame{transform:none}
+.cs-sl{display:none;flex-direction:column;height:424px}
+.cs-sl.on{display:flex;animation:csin .55s cubic-bezier(.2,.7,.2,1) both}
+.cs-sl .vz{animation-duration:8s}
+@keyframes csin{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+.cx-bar{display:flex;align-items:center;gap:12px;padding:10px 14px;background:#0E1530;border-bottom:1px solid rgba(255,255,255,.08)}
+.cx-dots{width:16px;height:16px;flex:none;background:radial-gradient(circle,#98A3B8 1.3px,transparent 1.6px) 0 0/5.33px 5.33px}
+.cx-bar b{font:600 13.5px/1 Sora,system-ui,sans-serif;color:#F4F6FA;white-space:nowrap}
+.cx-bar nav{display:flex;gap:2px;flex:1;min-width:0;overflow:hidden}
+.cx-bar nav span{padding:7px 9px;border-radius:7px;font-size:11.5px;color:#98A3B8;white-space:nowrap}
+.cx-bar nav span.on{color:#fff;background:rgba(255,255,255,.08);box-shadow:inset 0 -2px 0 var(--c)}
+.cx-av{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:600 9.5px/1 Inter,system-ui,sans-serif;font-style:normal;color:#05070F;background:linear-gradient(135deg,#FBC04A,#F27A3C)}
+.cx-body{flex:1;display:flex;flex-direction:column;gap:12px;padding:14px;min-height:0}
+.cx-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.cx-head small{display:block;font:500 9.5px/1.3 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:#98A3B8}
+.cx-head b{font:600 15px/1.3 Sora,system-ui,sans-serif;color:#F4F6FA}
+.cx-path{display:flex;gap:3px}
+.cx-path span{flex:1;padding:8px 2px 8px 10px;text-align:center;font:500 10.5px/1 Inter,system-ui,sans-serif;color:#98A3B8;background:rgba(255,255,255,.06);clip-path:polygon(0 0,calc(100% - 9px) 0,100% 50%,calc(100% - 9px) 100%,0 100%,9px 50%)}
+.cx-path span:first-child{clip-path:polygon(0 0,calc(100% - 9px) 0,100% 50%,calc(100% - 9px) 100%,0 100%);border-radius:8px 0 0 8px}
+.cx-path.st span{animation:none}
+.cx-path.st span.d{background:rgba(61,141,255,.35);color:#DCEBFF}
+.cx-path.st span.c{background:linear-gradient(90deg,#2B6FE0,#3D8DFF);color:#fff}
+.cx-cols{display:grid;gap:12px;flex:1;min-height:0}
+.cx-card{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:12px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);min-width:0}
+.cx-kv{display:flex;justify-content:space-between;gap:8px;font-size:11.5px;color:#98A3B8}
+.cx-kv b{font-weight:500;color:#E8ECF4;text-align:right}
+.cx-tl{display:flex;gap:9px;align-items:flex-start;font-size:11.5px;line-height:1.35;color:#D7DCE6}
+.cx-tl::before{content:"";flex:none;width:8px;height:8px;margin-top:3px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c)}
+.cx-li{display:flex;flex-direction:column;gap:3px;padding:8px 9px;border-radius:9px;font-size:11px;color:#C9D0DD;background:rgba(255,255,255,.04)}
+.cx-li b{font:500 10px/1 "JetBrains Mono",ui-monospace,monospace;color:#98A3B8}
+.cx-li.on{background:rgba(61,141,255,.16);box-shadow:inset 0 0 0 1px rgba(61,141,255,.5);color:#fff}
+.cx-li em{align-self:flex-start;font:500 9.5px/1 "JetBrains Mono",ui-monospace,monospace;font-style:normal;padding:3px 6px;border-radius:999px;color:#F7B23D;background:rgba(247,178,61,.14)}
+.sph{align-items:center;text-align:center;justify-content:center;gap:10px;background:linear-gradient(180deg,rgba(61,220,151,.12),rgba(255,255,255,.03))}
+.sph-a{position:relative;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font:600 16px/1 Sora,system-ui,sans-serif;color:#05070F;background:linear-gradient(135deg,#3DDC97,#2FCBF5)}
+.sph-a::before,.sph-a::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:1px solid rgba(61,220,151,.8);animation:halo 1.8s ease-out infinite}
+.sph-a::after{animation-delay:.9s}
+.sph b{font:600 14px/1.2 Sora,system-ui,sans-serif;color:#F4F6FA}
+.sph small{font:500 10px/1.3 "JetBrains Mono",ui-monospace,monospace;color:#98A3B8}
+.sph-s{display:grid;font:500 10.5px/1.3 "JetBrains Mono",ui-monospace,monospace}
+.sph-s span{grid-area:1/1}
+.sph-s .a{color:#F7B23D;animation:vzA 8s linear infinite}
+.sph-s .b{color:#5BE3A6;animation:vzB 8s linear infinite}
+@keyframes vzA{0%,26%{opacity:1}30%,100%{opacity:0}}
+@keyframes vzB{0%,30%{opacity:0}34%,96%{opacity:1}100%{opacity:0}}
+.sph-k{display:flex;gap:10px}
+.sph-k i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#05070F;background:#3DDC97}
+.sph-k i+i{background:#FF7A6B}
+.cx-url{flex:1;padding:6px 12px;border-radius:999px;font:500 11px/1 "JetBrains Mono",ui-monospace,monospace;color:#B8C1D2;background:rgba(255,255,255,.06)}
+.cx-toast{position:absolute;right:18px;bottom:16px;z-index:4;display:flex;align-items:center;gap:9px;padding:10px 14px;border-radius:12px;font-size:12px;color:#E8ECF4;background:#1C2540;box-shadow:inset 0 0 0 1px rgba(61,220,151,.5),0 18px 40px -14px rgba(0,0,0,.9)}
+.cx-toast::before{content:"";width:9px;height:9px;border-radius:50%;background:#3DDC97;box-shadow:0 0 10px #3DDC97}
+.cxcur{position:absolute;z-index:5;right:12%;bottom:12%;filter:drop-shadow(0 3px 6px rgba(0,0,0,.7));animation:cxcur 8s cubic-bezier(.4,0,.2,1) infinite}
+@keyframes cxcur{0%,10%{translate:0 0}38%,60%{translate:-150px -128px}48%{translate:-150px -128px;scale:.82}100%{translate:0 0}}
+.pressb{animation:pressb 8s ease-in-out infinite}
+@keyframes pressb{0%,44%,54%,100%{transform:scale(1);filter:none}49%{transform:scale(.95);filter:brightness(1.4)}}
+.jcan{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.1fr);gap:0 18px;align-items:center;padding:14px;border-radius:12px;background-color:rgba(4,7,16,.5);background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:20px 20px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+.jn{position:relative;display:flex;flex-direction:column;gap:4px;padding:9px 9px;border-radius:10px;background:#131B36;font:500 11px/1.25 Inter,system-ui,sans-serif;color:#E8ECF4}
+.jn small{font:500 8.5px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--c)}
+.jn:not(.end)::after{content:"";position:absolute;left:100%;top:50%;width:18px;height:1px;background:rgba(255,255,255,.3)}
+.jbr{display:flex;flex-direction:column;gap:10px}
+.jstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.jstats div{padding:10px 12px;border-radius:11px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+.jstats b{display:block;font:600 20px/1.1 Sora,system-ui,sans-serif;color:#F4F6FA}
+.dsrc{display:flex;flex-direction:column;justify-content:center;gap:12px}
+.dsrc .lane span{width:104px}
+.prof{align-items:stretch;box-shadow:inset 0 0 0 1px rgba(47,203,245,.45),0 0 40px -14px rgba(47,203,245,.6)}
+.prof-h{display:flex;align-items:center;gap:10px;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.08)}
+.prof-h i{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font:600 12px/1 Sora,system-ui,sans-serif;font-style:normal;color:#05070F;background:linear-gradient(135deg,#2FCBF5,#3D8DFF)}
+.cs-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px;flex-wrap:wrap}
+.ig-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px}
+.ig-stat{display:flex;align-items:baseline;gap:12px;font-size:15px;color:#A9B3C6}
+.ig-stat b{font-size:64px;letter-spacing:-.04em}
+.ig{display:grid;grid-template-columns:272px minmax(0,1fr);border-radius:26px;overflow:hidden;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));box-shadow:inset 0 0 0 1px rgba(255,255,255,.09),0 60px 120px -70px rgba(47,203,245,.6)}
+.ig-rail{display:flex;flex-direction:column;gap:2px;padding:12px;border-right:1px solid rgba(255,255,255,.08);background:rgba(4,7,16,.45)}
+.ig-c{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;flex:none;min-height:44px;padding:0 10px;border:0;border-radius:11px;background:transparent;color:#B8C1D2;font:500 14px/1.2 Inter,system-ui,sans-serif;text-align:left;cursor:pointer;white-space:nowrap;transition:background-color .2s,color .2s}
+.ig-c:hover{background:rgba(255,255,255,.05);color:#fff}
+.ig-c>i{font:500 11px/1 "JetBrains Mono",ui-monospace,monospace;font-style:normal;color:#98A3B8}
+.ig-i{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;color:#9FB0CC;background:rgba(255,255,255,.05)}
+.ig-c.on{background:linear-gradient(90deg,rgba(47,203,245,.22),rgba(47,203,245,.04));color:#fff;box-shadow:inset 0 0 0 1px rgba(47,203,245,.45)}
+.ig-c.on .ig-i{color:#05070F;background:linear-gradient(135deg,#2FCBF5,#3D8DFF)}
+.ig-c.on>i{color:#8FE2FA}
+.ig-main{padding:26px 28px;min-width:0}
+.ig-p{display:none;flex-direction:column;justify-content:space-between;gap:20px;height:100%}
+.ig-p.on{display:flex}
+.ig-ph{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.ig-ph h3{font-size:26px}
+.ig-ph .mono{font-size:12px;color:#98A3B8}
+.ig-w{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;align-content:start}
+.ig-f{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:14px;background-color:rgba(4,7,16,.5);background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:20px 20px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+.ig-f>span{flex:none;padding:9px 14px;border-radius:10px;font:500 12px/1.2 "JetBrains Mono",ui-monospace,monospace;color:#D7DCE6;background:#141C36;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.ig-f>.hub{font:600 13px/1.2 Sora,system-ui,sans-serif;color:#fff;background:linear-gradient(180deg,#234A8F,#152B57);box-shadow:inset 0 0 0 1px rgba(120,180,255,.6),0 0 30px -6px rgba(61,141,255,.8)}
+.ig-f>.act{color:#05070F;background:linear-gradient(90deg,#FBC04A,#F27A3C);box-shadow:none;font-weight:600}
+.ig-f u{position:relative;flex:1;min-width:24px;height:1px;background:rgba(120,170,255,.4);text-decoration:none}
+.ig-f u i{position:absolute;top:-3px;width:7px;height:7px;border-radius:50%;background:#7DB8FF;box-shadow:0 0 12px 3px rgba(90,166,255,.8);animation:trav 2.2s linear infinite}
+.ig-f u i+i{animation-direction:reverse;animation-delay:-1.1s;background:#FF9A55;box-shadow:0 0 12px 3px rgba(255,154,85,.8)}
+@media (max-width:620px){.ig-f{flex-wrap:wrap}.ig-f u{display:none}}
+.lg{border-radius:14px;border:1px dashed rgba(255,255,255,.2);background:#0B1124;font:600 13.5px/1.25 Sora,system-ui,sans-serif;letter-spacing:-.01em;color:#D7DCE6;padding:6px 10px;transition:transform .3s,box-shadow .3s,border-color .3s}
+.lg:hover{transform:translateY(-3px);border-color:rgba(47,203,245,.7);box-shadow:0 16px 30px -16px rgba(47,203,245,.7)}
+.ig-p.on .lg{animation:lgin .5s cubic-bezier(.2,.7,.2,1) backwards}
+.ig-p .lg:nth-child(2){animation-delay:.04s}.ig-p .lg:nth-child(3){animation-delay:.08s}.ig-p .lg:nth-child(4){animation-delay:.12s}.ig-p .lg:nth-child(5){animation-delay:.16s}.ig-p .lg:nth-child(6){animation-delay:.2s}.ig-p .lg:nth-child(7){animation-delay:.24s}.ig-p .lg:nth-child(8){animation-delay:.28s}.ig-p .lg:nth-child(9){animation-delay:.32s}.ig-p .lg:nth-child(10){animation-delay:.36s}.ig-p .lg:nth-child(11){animation-delay:.4s}
+@keyframes lgin{from{opacity:0;transform:translateY(14px) scale(.94)}}
+.ig-d{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:12px}
+.ig-d>div{padding:16px;border-radius:14px;background:rgba(255,255,255,.035);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
+.ig-d p{margin:8px 0 0;font-size:14.5px;line-height:1.5;color:#C9D0DD}
+.ig-d .ig-u{background:rgba(47,203,245,.08);box-shadow:inset 0 0 0 1px rgba(47,203,245,.4)}
+.ig-d .ig-u .ilab{color:#8FE2FA}
+@media (max-width:900px){.ig{grid-template-columns:minmax(0,1fr)}.ig-rail{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid rgba(255,255,255,.08)}.ig-main{padding:20px}}
+.app.mb-s{display:none}
+.app.mb-s.on{display:flex;animation:mbin .5s cubic-bezier(.2,.7,.2,1) both}
+.mb-s .vz{animation-duration:6.5s}
+@keyframes mbin{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
+.aph{display:flex;justify-content:space-between;align-items:center;padding:2px 4px;font:600 15px/1.2 Sora,system-ui,sans-serif;color:#F4F6FA}
+.apay{display:flex;justify-content:space-between;padding:9px 12px;border-radius:12px;font-size:10.5px;color:#C9D0DD;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.apay span+span{color:#8CC8FF}
+.aok{position:absolute;left:14px;right:14px;bottom:70px;z-index:3;display:flex;flex-direction:column;align-items:center;gap:5px;padding:16px 10px;border-radius:18px;text-align:center;background:#12203A;box-shadow:inset 0 0 0 1px rgba(61,220,151,.5),0 20px 40px -14px rgba(0,0,0,.9)}
+.aok b{width:34px;height:34px;border-radius:50%;background:#3DDC97;box-shadow:0 0 20px rgba(61,220,151,.7);position:relative}
+.aok b::after{content:"";position:absolute;left:11px;top:8px;width:9px;height:15px;border:solid #05070F;border-width:0 3px 3px 0;transform:rotate(42deg)}
+.aok span{font:600 13px/1.2 Sora,system-ui,sans-serif;color:#F4F6FA}
+.aok small{font-size:10px;color:#A2ACBE}
+.aseg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;border-radius:12px;background:rgba(255,255,255,.05)}
+.aseg span{padding:7px 0;border-radius:9px;text-align:center;font-size:10.5px;color:#A2ACBE}
+.aseg .on{color:#05070F;background:#F2F5FA;font-weight:600}
+.aslots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.aslots span{padding:11px 0;border-radius:12px;text-align:center;font:500 12px/1 Inter,system-ui,sans-serif;color:#D7DCE6;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.aslots .s{animation:cals 6.5s ease-out infinite}
+.mb-s .ical .s{animation-duration:6.5s}
+.aphoto{display:flex;gap:10px;align-items:center;padding:10px;border-radius:14px;background:rgba(255,255,255,.06)}
+.aphoto>span{flex:none;width:52px;height:52px;border-radius:10px;display:grid;place-items:center;font:500 8.5px/1 "JetBrains Mono",ui-monospace,monospace;color:#A7B1C6;background:repeating-linear-gradient(135deg,rgba(255,255,255,.1) 0 6px,transparent 6px 12px)}
+.aphoto b{display:block;font:600 12.5px/1.25 Sora,system-ui,sans-serif;color:#F4F6FA}
+.aphoto em{font-style:normal;font-size:10px;color:#A2ACBE}
+.asteps{display:flex;flex-direction:column;gap:0;padding:4px 6px}
+.asteps span{position:relative;padding:7px 0 7px 22px;font-size:11px;color:#8E99AF}
+.asteps span::before{content:"";position:absolute;left:3px;top:9px;width:9px;height:9px;border-radius:50%;background:#2A3350;box-shadow:0 0 0 2px #0D1430}
+.asteps span:not(:last-child)::after{content:"";position:absolute;left:7px;top:19px;bottom:-9px;width:1px;background:rgba(255,255,255,.15)}
+.asteps .d{color:#D7DCE6}.asteps .d::before{background:#3DDC97}
+.asteps .c{color:#F7B23D;font-weight:600}.asteps .c::before{background:#F7B23D;box-shadow:0 0 0 2px #0D1430,0 0 10px #F7B23D}
+.apush{display:grid;grid-template-columns:26px minmax(0,1fr);gap:2px 10px;padding:10px 12px;border-radius:15px;background:rgba(28,37,64,.97);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.apush::before{content:"";grid-row:span 2;width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,#F27A3C,#3D8DFF)}
+.apush b{font:600 11.5px/1.25 Inter,system-ui,sans-serif;color:#F4F6FA}
+.apush em{font-style:normal;font-size:10px;color:#A2ACBE}
+.proc{position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:18px}
+.pst{position:relative;display:flex;flex-direction:column;gap:12px;padding:22px;border-radius:22px;background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.015));box-shadow:inset 0 0 0 1px rgba(255,255,255,.09)}
+.pst-h{display:flex;align-items:center;gap:12px}
+.pst-n{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font:600 18px/1 Sora,system-ui,sans-serif;color:#05070F;background:linear-gradient(135deg,#FBC04A,#F27A3C 55%,#FF9277);box-shadow:0 0 24px -4px rgba(242,122,60,.8)}
+.pst-rail{position:relative;flex:1;height:2px;background:repeating-linear-gradient(90deg,rgba(255,146,119,.75) 0 8px,transparent 8px 16px);background-size:16px 2px;animation:dash 0.9s linear infinite}
+.pst-rail::after{content:"";position:absolute;right:-2px;top:-4px;width:9px;height:9px;border:solid rgba(255,146,119,.9);border-width:2px 2px 0 0;transform:rotate(45deg)}
+@keyframes dash{to{background-position:16px 0}}
+.pst-rail.end{background:none;animation:none}.pst-rail.end::after{display:none}
+.pst-i{flex:none;color:#FF9277}
+.pst h3{font-size:20px}
+.pst p{margin:0;font-size:15px;color:#A9B3C6}
+.pst dl{margin:0;display:flex;flex-direction:column;gap:1px;border-radius:12px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.pst dl div{display:grid;grid-template-columns:46px minmax(0,1fr);gap:10px;padding:10px 12px;background:rgba(255,255,255,.035);font-size:13.5px;line-height:1.4}
+.pst dt{font:500 10.5px/1.9 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:#FF9277}
+.pst dl div+div dt{color:#7DB8FF}
+.pst dd{margin:0;color:#D7DCE6}
+.pst-t{margin-top:auto;align-self:flex-start;padding:6px 10px;border-radius:999px;font:500 11.5px/1.3 "JetBrains Mono",ui-monospace,monospace;color:#FFC9BA;background:rgba(255,146,119,.12)}
+.cyc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(460px,100%),1fr));gap:40px;align-items:center}
+.cy-wrap{position:relative;width:540px;max-width:100%;height:446px;margin:0 auto}
+.cy-ring{position:absolute;left:50%;top:50%;width:340px;height:340px;margin:-170px 0 0 -170px;overflow:visible}
+.cy-ring circle{fill:none}
+.cy-ring .r1{stroke:rgba(255,255,255,.1);stroke-width:1}
+.cy-ring .r2{stroke:url(#cyg);stroke-width:2;stroke-dasharray:6 10;animation:cydash 2.4s linear infinite}
+@keyframes cydash{to{stroke-dashoffset:-32}}
+.cy-tail{position:absolute;left:50%;top:50%;width:330px;height:330px;margin:-165px 0 0 -165px;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 62%,rgba(61,141,255,.15) 78%,rgba(125,184,255,.95) 100%);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 7px),#000 calc(100% - 6px));mask:radial-gradient(farthest-side,transparent calc(100% - 7px),#000 calc(100% - 6px));animation:cyspin 15s linear infinite}
+.cy-tail::after{content:"";position:absolute;left:50%;top:-4px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#fff;box-shadow:0 0 18px 6px rgba(125,184,255,.9)}
+@keyframes cyspin{to{transform:rotate(360deg)}}
+.cy-core{position:absolute;left:50%;top:50%;width:188px;height:188px;margin:-94px 0 0 -94px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;background:radial-gradient(circle,rgba(61,141,255,.2),rgba(242,122,60,.08) 60%,transparent 72%)}
+.cy-core b{font:600 17px/1.2 Sora,system-ui,sans-serif;color:#F4F6FA}
+.cy-core small{font:500 10.5px/1.4 "JetBrains Mono",ui-monospace,monospace;color:#A2ACBE;max-width:130px}
+.cy-n{position:absolute;left:50%;top:50%;width:52px;height:52px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;font:600 16px/1 Sora,system-ui,sans-serif;color:#C3CAD8;background:#0B1020;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25),0 0 0 6px #05070F;cursor:pointer;transition:color .3s,background-color .3s,box-shadow .3s}
+.cy-n:hover{box-shadow:inset 0 0 0 1px #7DB8FF,0 0 0 6px #05070F}
+.cy-n.on{color:#05070F;background:linear-gradient(135deg,#FBC04A,#F27A3C 50%,#3D8DFF);box-shadow:0 0 0 6px #05070F,0 0 34px 2px rgba(242,122,60,.7)}
+.cy-l{position:absolute;left:50%;top:50%;font:600 15px/1 Sora,system-ui,sans-serif;color:#98A3B8;white-space:nowrap;transition:color .3s}
+.cy-l.on{color:#fff}
+.cy-info{display:flex;flex-direction:column;gap:18px;min-height:300px}
+.cy-k{font:600 96px/.8 Sora,system-ui,sans-serif;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1px rgba(125,184,255,.6)}
+@media (max-width:620px){.cy-wrap{zoom:.62}.cs-frame{transform:none}.jcan{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.jn::after{display:none}}
+.flow4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:12px}
+.flow4 div{position:relative;padding:18px;border-radius:16px;background:rgba(255,255,255,.035);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);display:flex;flex-direction:column;gap:6px;font-size:14.5px;color:#A9B3C6}
+.flow4 b{font:600 16px/1.3 Sora,system-ui,sans-serif;color:#F4F6FA}
+.flow4 .mono{font-size:11px;color:#FF9277;letter-spacing:.1em}
+</style>
+</head>
+<body>
+<div class="site" data-ref="rootRef" data-ev="mousemove:fxMove">
+
+<header class="nav">
+<div class="nav-in">
+<a class="brand" href="index.html" aria-label="Deepcloud home">
+<svg viewBox="0 0 100 140" width="20" height="28" aria-hidden="true"><defs><linearGradient id="mkL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0673E"></stop><stop offset="1" stop-color="#F9BE3A"></stop></linearGradient><linearGradient id="mkR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B78F2"></stop><stop offset="1" stop-color="#13C8F3"></stop></linearGradient></defs><path fill="url(#mkL)" d="M50 36A50 50 0 0 0 50 136L50 106A20 20 0 0 1 50 66Z"></path><path fill="url(#mkR)" d="M50 66A20 20 0 0 1 50 106L50 136A50 50 0 0 0 100 86L100 10Q100 5 95 5C70 5 50 14 50 36Z"></path></svg>
+<span>Deepcloud</span>
+</a>
+<nav class="links" aria-label="Main">
+<div class="mm">
+<a class="mm-t on" href="services.html">Services <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></a>
+<div class="mega"><div class="mega-in">
+<a href="services.html"><span class="mi c-blue"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"></path><path d="M3 13l9 5 9-5"></path></svg></span><span><b>Salesforce implementation</b><small>Sales, Service, Experience, Marketing, Data Cloud</small></span></a>
+<a href="agentforce.html"><span class="mi c-orange"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path></svg></span><span><b>Agentforce &amp; AI</b><small>Packaged agents, readiness, governance, AgentOps</small></span></a>
+<a href="services.html"><span class="mi c-cyan"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7H7a5 5 0 0 0 0 10h2M15 7h2a5 5 0 0 1 0 10h-2M8 12h8"></path></svg></span><span><b>Integrations</b><small>ERPs, SSO, KYC, e-signature, payments, CTI, WhatsApp</small></span></a>
+<a href="services.html"><span class="mi c-amber"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"></rect><path d="M11 18h2"></path></svg></span><span><b>Mobile apps</b><small>iOS and Android on your Salesforce data</small></span></a>
+<a href="services.html"><span class="mi c-indigo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2.5"></rect><path d="M3 9h18"></path></svg></span><span><b>Portals</b><small>Customer and broker portals</small></span></a>
+<a href="services.html"><span class="mi c-green"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2.5-6 4 12 2.5-6H21"></path></svg></span><span><b>Health check &amp; managed services</b><small>Review, rescue, support, enhancements</small></span></a>
+<a href="services.html"><span class="mi c-coral"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"></circle><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 5a3 3 0 0 1 0 6M18 14c1.8.7 3 2.5 3 6"></path></svg></span><span><b>AI-ready talent</b><small>Engineers and architects on monthly contracts</small></span></a>
+<a href="services.html"><span class="mi c-blue"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span><span><b>All services</b><small>See everything we build and run</small></span></a>
+</div></div>
+</div>
+<a href="agentforce.html">Agentforce</a>
+<a href="real-estate.html">Real Estate</a>
+<a href="packages.html">Packages</a>
+<a href="about.html">About &amp; work</a>
+</nav>
+<div class="ctas">
+<a class="btn btn-ai btn-sm" href="demo.html"><span class="dotk"></span>Try our live agent</a>
+<a class="btn btn-solid btn-sm" href="packages.html">Book a call</a>
+</div>
+<details class="mnav">
+<summary aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></summary>
+<div class="mnav-in">
+<a href="services.html">Services</a>
+<a href="agentforce.html">Agentforce</a>
+<a href="real-estate.html">Real Estate</a>
+<a href="packages.html">Packages</a>
+<a href="about.html">About &amp; work</a>
+<a href="demo.html">Try our live agent</a>
+<a href="packages.html">Book a call</a>
+</div>
+</details>
+<div class="progress" aria-hidden="true"></div>
+</div>
+</header>
+
+
+<main>
+<section class="sv-hero">
+<div class="hero-glow" aria-hidden="true"></div>
+<div class="wrap hero-out" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(480px,100%),1fr));gap:32px;align-items:center">
+<div style="display:flex;flex-direction:column;gap:24px;align-items:flex-start">
+<span class="eyebrow up"><i></i>Services</span>
+<h1 class="h up" style="font-size:clamp(38px,4.2vw,60px);animation-delay:.08s">Salesforce consulting, from the first object to <span class="gt">agents in production.</span></h1>
+<p class="muted up" style="margin:0;font-size:18.5px;max-width:560px;animation-delay:.16s">Implementation, integrations, mobile apps, portals and managed services, from architects who have run Salesforce from the client side for 15+ years.</p>
+<div class="up" style="display:flex;flex-wrap:wrap;gap:12px;animation-delay:.24s"><a class="btn btn-ai mag" href="packages.html">Book a call <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a><a class="btn btn-ghost" href="packages.html">See packages</a></div>
+<div class="up" style="display:flex;flex-wrap:wrap;gap:8px;animation-delay:.32s">
+<a class="qchip" href="#impl">Implementation</a><a class="qchip" href="#integrations">Integrations</a><a class="qchip" href="#mobile">Mobile apps</a><a class="qchip" href="#portals">Portals</a><a class="qchip" href="#health">Health check</a><a class="qchip" href="#talent">Talent</a>
+</div>
+</div>
+<div class="isowrap up" style="animation-delay:.2s" role="img" aria-label="Four stacked layers: integrations at the base, the Salesforce core, portals and mobile apps, and Agentforce agents on top">
+<div class="ishadow" aria-hidden="true"></div>
+<div class="iso" aria-hidden="true">
+<div class="slab s1"><div class="edge"></div><div class="face"></div><div class="tag"><b>Integrations</b><small>SAP · UAE PASS · Payments · CTI</small></div></div>
+<div class="slab s2"><div class="edge"></div><div class="face"></div><div class="tag"><b>Salesforce core</b><small>Sales · Service · Marketing · Data Cloud</small></div></div>
+<div class="slab s3"><div class="edge"></div><div class="face"></div><div class="tag"><b>Portals &amp; mobile apps</b><small>Customers · Brokers · Field teams</small></div></div>
+<div class="slab s4"><div class="edge"></div><div class="face"></div><div class="tag"><b>Agentforce agents</b><small>Topics · Actions · Guardrails</small></div></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="sec" id="impl" style="padding-top:72px">
+<div class="wrap srow c-blue">
+<div style="display:flex;flex-direction:column;gap:20px;align-items:flex-start">
+<span class="snum rv" aria-hidden="true">01</span>
+<span class="eyebrow rv"><i></i>Salesforce implementation</span>
+<h2 class="h rv rv-s" style="font-size:clamp(30px,3.2vw,46px)">An org built to be used, and ready for AI.</h2>
+<p class="muted rv" style="margin:0;font-size:17.5px;max-width:560px">We design and build the clouds your teams work in every day, with a clean data model, documented processes and knowledge an agent can read.</p>
+<div class="dll rv" role="tablist" aria-label="Clouds" style="--dur:8s">
+<button class="dlb on" role="tab" data-attr='{"class": "dlb {{cs.c0}}", "aria-selected": "{{cs.e0}}"}' data-ev="click:cs.p0"><b>Sales Cloud</b><span>Lead routing, pipeline, forecasting, brokers</span></button>
+<button class="dlb" role="tab" data-attr='{"class": "dlb {{cs.c1}}", "aria-selected": "{{cs.e1}}"}' data-ev="click:cs.p1"><b>Service Cloud</b><span>Case taxonomy, SLAs, escalation, omni-channel, knowledge</span></button>
+<button class="dlb" role="tab" data-attr='{"class": "dlb {{cs.c2}}", "aria-selected": "{{cs.e2}}"}' data-ev="click:cs.p2"><b>Experience Cloud</b><span>Customer and broker portals</span></button>
+<button class="dlb" role="tab" data-attr='{"class": "dlb {{cs.c3}}", "aria-selected": "{{cs.e3}}"}' data-ev="click:cs.p3"><b>Marketing Cloud</b><span>Journeys, WhatsApp, attribution</span></button>
+<button class="dlb" role="tab" data-attr='{"class": "dlb {{cs.c4}}", "aria-selected": "{{cs.e4}}"}' data-ev="click:cs.p4"><b>Data Cloud</b><span>A unified profile to ground agent answers</span></button>
+</div>
+</div>
+<div class="rv rv-r">
+<div class="mock-wrap" aria-hidden="true">
+<div class="cs-frame c-blue">
+
+<div class="cs-sl on" data-attr='{"class": "cs-sl {{cs.c0}}"}'>
+<div class="cx-bar"><span class="cx-dots"></span><b>Sales</b><nav><span>Home</span><span>Leads</span><span class="on">Opportunities</span><span>Units</span><span>Brokers</span><span>Forecast</span></nav><i class="cx-av">OK</i></div>
+<div class="cx-body">
+<div class="cx-head"><div><small>Opportunity</small><b>B‑1204 · Harbour Point</b></div><span class="pill" style="background:rgba(90,157,255,.16);color:#9CCBFF;font-size:12px">AED 1.42M</span></div>
+<div class="cx-path"><span>New</span><span>Qualified</span><span>Viewing</span><span>Booking</span><span>Won</span></div>
+<div class="cx-cols" style="grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)">
+<div class="cx-card"><span class="ilab">Details</span><div class="cx-kv"><span>Customer</span><b>Sara A.</b></div><div class="cx-kv"><span>Lead source</span><b>Property Finder</b></div><div class="cx-kv"><span>Broker</span><b>Omar K.</b></div><div class="cx-kv"><span>Unit</span><b>2-bed · sea view</b></div><div class="cx-kv"><span>Close date</span><b>12 Jan 2027</b></div></div>
+<div class="cx-card"><span class="ilab">Activity</span><div class="cx-tl vz vz1">Lead routed to the Harbour Point desk in seconds</div><div class="cx-tl vz vz3">Viewing booked · Saturday 11:00</div><div class="cx-tl vz vz4">Reservation form sent for e-signature</div><div class="cx-tl vz vz5">Booking amount received · stage moved to Won</div></div>
+</div>
+</div>
+</div>
+
+<div class="cs-sl" data-attr='{"class": "cs-sl {{cs.c1}}"}'>
+<div class="cx-bar"><span class="cx-dots"></span><b>Service</b><nav><span>Home</span><span class="on">Cases</span><span>Calls</span><span>Knowledge</span><span>Reports</span></nav><i class="cx-av">NR</i></div>
+<div class="cx-body">
+<div class="cx-cols" style="grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr) minmax(0,.85fr)">
+<div class="cx-card"><span class="ilab">My cases · 3</span><div class="cx-li on"><b>CS‑20417</b>Instalment enquiry<em>SLA 02:14</em></div><div class="cx-li"><b>CS‑20418</b>AC not cooling<em>SLA 05:40</em></div><div class="cx-li"><b>CS‑20411</b>Handover date<em style="color:#9CCBFF;background:rgba(90,157,255,.16)">Waiting</em></div><div class="cx-li"><b>CS‑20405</b>NOC request<em style="color:#5BE3A6;background:rgba(61,220,151,.14)">Closed</em></div></div>
+<div class="cx-card"><div class="cx-head"><div><small>Case · CS‑20417</small><b>Instalment enquiry</b></div></div><div class="cx-path st"><span class="d">New</span><span class="c">Working</span><span>Waiting</span><span>Closed</span></div><div class="ibl"><span class="ilab">First response</span><div class="ibar"><b style="animation-duration:8s"></b></div></div><div class="cx-kv"><span>Contact</span><b>Sara A.</b></div><div class="cx-kv"><span>Unit</span><b>B‑1204</b></div><div class="cx-kv"><span>Category</span><b>Payments · Statement</b></div><span class="ilab" style="margin-top:4px">Suggested knowledge</span><div class="ir"><span>How instalment dates are set</span><i class="b">Article</i></div><div class="cx-tl vz vz3">Screen pop opened this case</div><div class="cx-tl vz vz5">Call logged on the case · 00:42</div></div>
+<div class="cx-card sph c-green"><span class="ilab">Softphone</span><span class="sph-a">SA</span><b>Sara A.</b><div class="sph-s"><span class="a">Incoming call…</span><span class="b">Connected · record opened</span></div><div class="sph-k"><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"></path></svg></i><i><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></i></div></div>
+</div>
+</div>
+</div>
+
+<div class="cs-sl" data-attr='{"class": "cs-sl {{cs.c2}}"}'>
+<div class="cx-bar"><span style="display:flex;gap:6px"><i style="width:9px;height:9px;border-radius:50%;background:#2A3350"></i><i style="width:9px;height:9px;border-radius:50%;background:#2A3350"></i><i style="width:9px;height:9px;border-radius:50%;background:#2A3350"></i></span><span class="cx-url">portal.<span class="todo" title="Sample data, replace">yourdomain.ae</span></span><i class="cx-av">SA</i></div>
+<div class="cx-body" style="position:relative">
+<div class="cx-cols" style="grid-template-columns:118px minmax(0,1fr)">
+<div class="pside"><span class="on">Overview</span><span>Payments</span><span>Documents</span><span>Requests</span><span>Handover</span><span>Refer a friend</span></div>
+<div style="display:flex;flex-direction:column;gap:10px;min-width:0">
+<div class="ac"><small>Next instalment · B‑1204</small><b style="font-size:20px">AED 48,750</b><em>Due 1 Jan 2027 · instalment 4 of 7</em><span class="abtn pressb" style="align-self:flex-start;padding:0 22px">Pay now</span></div>
+<div class="arow"><span>Statement · December</span><i>Ready</i></div>
+<div class="arow"><span>Service request #2291 · tap leaking</span><i class="w">In progress</i></div>
+<div class="arow"><span>Handover · book your slot</span><i style="color:#9CCBFF;background:rgba(90,157,255,.16)">Open</i></div>
+</div>
+</div>
+<svg class="cxcur" width="22" height="22" viewBox="0 0 24 24"><path d="M5 3l14 8-6 2-2 6z" fill="#F4F6FA" stroke="#05070F" stroke-width="1"></path></svg>
+<div class="cx-toast vz vz5">Payment received · receipt in Documents</div>
+</div>
+</div>
+
+<div class="cs-sl c-orange" data-attr='{"class": "cs-sl c-orange {{cs.c3}}"}'>
+<div class="cx-bar"><span class="cx-dots"></span><b>Marketing</b><nav><span>Home</span><span class="on">Journeys</span><span>Audiences</span><span>WhatsApp</span><span>Analytics</span></nav><i class="cx-av">LM</i></div>
+<div class="cx-body">
+<div class="cx-head"><div><small>Journey</small><b>New enquiry nurture</b></div><span class="pill" style="background:rgba(61,220,151,.14);color:#7BE8B6"><span class="live" style="width:6px;height:6px"></span>Running</span></div>
+<div class="jcan">
+<div class="jn j0 c-blue"><small>Entry</small>New enquiry</div>
+<div class="jn j1 c-green"><small>WhatsApp</small>Welcome + brochure</div>
+<div class="jn j2 c-indigo"><small>Wait</small>2 days</div>
+<div class="jn j3 c-amber"><small>Split</small>Replied?</div>
+<div class="jbr"><div class="jn j4 end c-orange"><small>Yes · task</small>Sales call today</div><div class="jn j5 end c-cyan"><small>No · email</small>Payment plan guide</div></div>
+</div>
+<div class="jstats"><div><span class="ilab">In journey</span><b>1,240</b></div><div><span class="ilab">Replied</span><b>312</b></div><div><span class="ilab">Calls booked</span><b>48</b></div></div>
+<div class="cx-card c-orange" style="flex:1;justify-content:flex-end"><div class="ibl" style="justify-content:space-between"><span class="ilab">Replies by day</span><span class="ilab">Attribution written back to the lead</span></div><div class="bars" style="height:74px;padding:8px"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+</div>
+</div>
+
+<div class="cs-sl c-cyan" data-attr='{"class": "cs-sl c-cyan {{cs.c4}}"}'>
+<div class="cx-bar"><span class="cx-dots"></span><b>Data Cloud</b><nav><span>Home</span><span class="on">Profiles</span><span>Segments</span><span>Sources</span></nav><i class="cx-av">DA</i></div>
+<div class="cx-body">
+<div class="cx-cols" style="grid-template-columns:minmax(0,1.05fr) minmax(0,1.2fr) minmax(0,.95fr)">
+<div class="dsrc"><span class="ilab">Sources</span><div class="lane"><span>Salesforce CRM</span><u><i></i></u></div><div class="lane"><span>SAP</span><u><i></i></u></div><div class="lane"><span>Portal</span><u><i></i></u></div><div class="lane"><span>WhatsApp</span><u><i></i></u></div><div class="lane"><span>Web</span><u><i></i></u></div></div>
+<div class="cx-card prof"><div class="prof-h"><i>SA</i><div class="cx-head"><div><small>Unified profile · 5 sources</small><b>Sara A.</b></div></div></div><div class="cx-kv"><span>Unit</span><b>B‑1204 · Harbour Point</b></div><div class="cx-kv"><span>Next instalment</span><b>AED 48,750 · 1 Jan</b></div><div class="cx-kv"><span>Open cases</span><b>1</b></div><div class="cx-kv"><span>Prefers</span><b>WhatsApp</b></div><div class="cx-kv"><span>Marketing consent</span><b>Yes</b></div><span class="ilab" style="margin-top:6px">Segments</span><div class="ichips"><span>Owner</span><span>Instalment due</span><span>Handover 2027</span></div></div>
+<div class="cx-card"><span class="ilab">Used by</span><div class="cx-tl vz vz1">Payment Plan Agent · grounding</div><div class="cx-tl vz vz3">Segment · instalment due in 30 days</div><div class="cx-tl vz vz4">Journey · payment reminder</div><div class="cx-tl vz vz5">Service console · one customer view</div></div>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+<div class="cs-foot c-blue"><div class="cdots"><button class="on" aria-label="Sales Cloud" data-attr='{"class": "{{cs.c0}}"}' data-ev="click:cs.p0"></button><button class="" aria-label="Service Cloud" data-attr='{"class": "{{cs.c1}}"}' data-ev="click:cs.p1"></button><button class="" aria-label="Experience Cloud" data-attr='{"class": "{{cs.c2}}"}' data-ev="click:cs.p2"></button><button class="" aria-label="Marketing Cloud" data-attr='{"class": "{{cs.c3}}"}' data-ev="click:cs.p3"></button><button class="" aria-label="Data Cloud" data-attr='{"class": "{{cs.c4}}"}' data-ev="click:cs.p4"></button></div><span class="cap">Illustrative screens · fictional data</span></div>
+</div>
+</div>
+</section>
+
+<section class="sec" id="integrations" style="padding-top:20px">
+<div class="wrap c-cyan" style="display:flex;flex-direction:column;gap:36px">
+<div class="ig-top">
+<div style="display:flex;flex-direction:column;gap:20px;align-items:flex-start;max-width:720px">
+<span class="snum rv" aria-hidden="true">02</span>
+<span class="eyebrow rv"><i></i>Integrations</span>
+<h2 class="h rv rv-s" style="font-size:clamp(30px,3.2vw,46px)">Every system in step, in both directions.</h2>
+<p class="muted rv" style="margin:0;font-size:17.5px;max-width:600px">Each integration is designed, documented and monitored. Each one also becomes an action an agent can take. Pick a category to see what we connect.</p>
+</div>
+<div class="ig-stat rv"><b class="h gt">92</b><span>systems across<br>13 categories</span></div>
+</div>
+<div class="ig rv">
+<div class="ig-rail thin" role="tablist" aria-label="Integration categories">
+<button class="ig-c on" role="tab" data-attr='{"class": "ig-c {{ig.c0}}", "aria-selected": "{{ig.e0}}"}' data-ev="click:ig.p0"><span class="ig-i"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="3"></ellipse><path d="M5 6v6c0 1.700 3.100 3 7 3s7-1.300 7-3V6M5 12v6c0 1.700 3.100 3 7 3s7-1.300 7-3v-6"></path></svg></span><span class="ig-t">ERP &amp; finance</span><i>11</i></button>
+<button class="ig-c" role="tab" data-attr='{"class": "ig-c {{ig.c1}}", "aria-selected": "{{ig.e1}}"}' data-ev="click:ig.p1"><span class="ig-i"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"></rect><circle cx="9" cy="11" r="2"></circle><path d="M6 16c.6-1.4 1.7-2 3-2s2.4.6 3 2M15 10h3M15 14h3"></path></svg></span><span class="ig-t">Identity &amp; SSO</span><i>6</i></button>
+<button class="ig-c" role="tab" data-attr='{"class": "ig-c {{ig.c2}}", "aria-selected": "{{ig.e2}}"}' data-ev="click:ig.p2"><span class="ig-i"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"></path><circle cx="12" cy="10.500" r="2.500"></circle><path d="M8 16.500c.8-1.600 2.300-2.500 4-2.500s3.200.9 4 2.500"></path></svg></span><span class="ig-t">KYC &amp; verification</span><i>6</i></button>
+<button class="ig-c" role="tab" data-attr='{"class": "ig-c {{ig.c3}}", "aria-selected": "{{ig.e3}}"}' data-ev="click:ig.p3"><span class="ig-i"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.500-3.200 7.800-8 9-4.800-1.200-8-4.500-8-9V6z"></path><path d="M9 12l2 2 4-4"></path></svg></span><span class="ig-t">Compliance &amp; screening</span><i>5</i></button>
+<button class="ig-c" role="tab" data-attr='{"class": "ig-c {{ig.c4}}", "aria-selected": "{{ig.e4}}"}' data-ev="click:ig.p4"><span class="ig-i"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"></path><path d="M14 3v4h4M10 12h5M10 16h5"></path></svg></span><span class="ig-t">Document generation</span><i>6</i></button>
+<button class="ig-c" role="tab" data-attr='{"class": "ig-c {{ig.c5}}", "aria-selected": "{{ig.e5}}"}' data-ev="click:ig.p5"><span class="ig-i"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17c2-5 4-8 5.5-8S10 15 12 15s2-3 3.500-3 1.500 3 4.500 3M4 20h16"></path></svg></span><span class="ig-t">E-signature</span><i>6</i></button>
+<button class="ig-c" role="tab" data-attr='{"class": "ig-c {{ig.c6}}", "aria-selected": "{{ig.e6}}"}' data-ev="click:ig.p6"><span class="ig-i"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"></rect><path d="M3 10h18M7 15h4"></path></svg></span><span class="ig-t">Payments</span><i>9</i></button>
+<button class="ig-c" role="tab" data-attr='{"class": "ig-c {{ig.c7}}", "aria-selected": "{{ig.e7}}"}' data-ev="click:ig.p7"><span class="ig-i"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h5l2 3h4l2-3h5"></path><path d="M5.5 5h13L21 13v6H3v-6z"></path></svg></span><span class="ig-t">Email &amp; marketing</span><i>7</i></button>
+<button class="ig-c" role="tab" data-attr='{"class": "ig-c {{ig.c8}}", "aria-selected": "{{ig.e8}}"}' data-ev="click:ig.p8"><span class="ig-i"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"></path></svg></span><span class="ig-t">Telephony &amp; CTI</span><i>8</i></button>
+<button class="ig-c" role="tab" data-attr='{"class": "ig-c {{ig.c9}}", "aria-selected": "{{ig.e9}}"}' data-ev="click:ig.p9"><span class="ig-i"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path></svg></span><span class="ig-t">WhatsApp &amp; messaging</span><i>8</i></button>
+<button class="ig-c" role="tab" data-attr='{"class": "ig-c {{ig.c10}}", "aria-selected": "{{ig.e10}}"}' data-ev="click:ig.p10"><span class="ig-i"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><circle cx="12" cy="12" r="4.5"></circle><circle cx="12" cy="12" r="1"></circle></svg></span><span class="ig-t">Lead sources &amp; portals</span><i>7</i></button>
+<button class="ig-c" role="tab" data-attr='{"class": "ig-c {{ig.c11}}", "aria-selected": "{{ig.e11}}"}' data-ev="click:ig.p11"><span class="ig-i"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"></path><path d="M3 13l9 5 9-5"></path></svg></span><span class="ig-t">Storage &amp; documents</span><i>5</i></button>
+<button class="ig-c" role="tab" data-attr='{"class": "ig-c {{ig.c12}}", "aria-selected": "{{ig.e12}}"}' data-ev="click:ig.p12"><span class="ig-i"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7H7a5 5 0 0 0 0 10h2M15 7h2a5 5 0 0 1 0 10h-2M8 12h8"></path></svg></span><span class="ig-t">Middleware &amp; data</span><i>8</i></button>
+</div>
+<div class="ig-main">
+<div class="ig-p on" role="tabpanel" data-attr='{"class": "ig-p {{ig.c0}}"}'>
+<div class="ig-ph"><h3 class="h">ERP &amp; finance</h3><span class="mono">11 systems · logo slots</span></div>
+<div class="ig-w">
+<div data-picture-slot="contain" class="ph lg" style="width:100%;height:74px">SAP S/4HANA</div>
+<div data-picture-slot="contain" class="ph lg" style="width:100%;height:74px">SAP ECC</div>
+<div data-picture-slot="contain" class="ph lg" style="width:100%;height:74px">Oracle Fusion Cloud ERP</div>
+<div data-picture-slot="contain" class="ph lg" style="width:100%;height:74px">Oracle E-Business Suite</div>
+<div data-picture-slot="contain" class="ph lg" style="width:100%;height:74px">Microsoft Dynamics 365 Finance</div>
+<div data-picture-slot="contain" class="ph lg" style="width:100%;height:74px">Dynamics 365 Business Central</div>
+<div data-picture-slot="contain" class="ph lg" style="width:100%;height:74px">Oracle NetSuite</div>
+<div data-picture-slot="contain" class="ph lg" style="width:100%;height:74px">Sage X3</div>
+<div data-picture-slot="contain" class="ph lg" style="width:100%;height:74px">Zoho Books</div>
+<div data-picture-slot="contain" class="ph lg" style="width:100%;height:74px">Odoo</div>
+<div data-picture-slot="contain" class="ph lg" style="width:100%;height:74px">Yardi Voyager</div>
+</div>
+<div class="ig-f" aria-hidden="true"><span>ERP &amp; finance</span><u><i></i><i></i></u><span class="hub">Salesforce org</span><u><i></i></u><span class="act">Agent action</span></div>
+<div class="ig-d">
+<div><span class="ilab">What flows</span><p>Customers and units, invoices and receipts, payment schedules, credit and debit notes.</p></div>
+<div><span class="ilab">How we build it</span><p>Middleware or direct APIs in both directions, with reconciliation and an error queue.</p></div>
+<div class="ig-u"><span class="ilab">What it unlocks</span><p>An agent can quote a live balance and post a receipt.</p></div>
+</div>
+</div>
+<div class="ig-p" role="tabpanel" data-attr='{"class": "ig-p {{ig.c1}}"}'>
+<div class="ig-ph"><h3 class="h">Identity &amp; SSO</h3><span class="mono">6 systems · logo slots</span></div>
+<div class="ig-w">
+<div data-picture-slot="contain" class="ph lg" style="width:100%;height:74px">UAE PASS</div>
+<div data-picture-slot="contain" class="ph lg" style="width:100%;height:74px">Microsoft Entra ID</div>
+<div data-picture-slot="contain" class="ph lg" style="width:100%;height:74px">Okta</div>
+<div data-picture-slot="contain" class="ph lg" style="width:100%;height:74px">Google Workspace</div>
+<div data-picture-slot="contain" class="ph lg" style="width:100%;height:74px">Ping Identity</div>
+<div data-picture-slot="contain" class="ph lg" style="width:100%;height:74px">Auth0</div>
+</div>
+<div class="ig-f" aria-hidden="true"><span>Identity &amp; SSO</span><u><i></i><i></i></u><span class="hub">Salesforce org</span><u><i></i></u><span class="act">Agent action</span></div>
+<div class="ig-d">
+<div><span class="ilab">What flows</span><p>Sign-in for portals and apps, verified identity attributes, single sign-on for staff.</p></div>
+<div><span class="ilab">How we build it</span><p>OAuth 2.0, OpenID Connect and SAML.</p></div>
+<div class="ig-u"><span class="ilab">What it unlocks</span><p>A customer is verified before an agent shares account data.</p></div>
+</div>
+</div>
+<div class="ig-p" role="tabpanel" data-attr='{"class": "ig-p {{ig.c2}}"}'>
+<div class="ig-ph"><h3 class="h">KYC &amp; verification</h3><span class="mono">6 systems · logo slots</span></div>
+<div class="ig-w">
+<div data-picture-slot="contain" class="ph lg" style="width:100%;height:74px">Signzy</div>
+<div data-picture-slot="contain" class="ph lg" style="width:100%;height:74px">Onfido</div>
+<div data-picture-slot="contain" class="ph lg" style="width:100%;height:74px">Sumsub</div>
+<div data-picture-slot="contain" class="ph lg" style="width:100%;height:74px">Jumio</div>
+<div data-picture-slot="contain" class="ph lg" style="width:100%;height:74px">Shufti Pro</div>
+<div data-picture-slot="contain" class="ph lg" style="width:100%;height:74px">uqudo</div>
+</div>
+<div class="ig-f" aria-hidden="true"><span>KYC &amp; verification</span><u><i></i><i></i></u><span class="hub">Salesforce org</span><u><i></i></u><span class="act">Agent action</span></div>
+<div class="ig-d">
+<div><span class="ilab">What flows</span><p>ID document capture, liveness and face match, the verification result on the record.</p></div>
+<div><span class="ilab">How we build it</span><p>API call from the journey; result and evidence stored against the contact.</p></div>
+<div class="ig-u"><span class="ilab">What it unlocks</span><p>KYC is collected during booking, without a branch visit.</p></div>
+</div>
+</div>
+<div class="ig-p" role="tabpanel" data-attr='{"class": "ig-p {{ig.c3}}"}'>
+<div class="ig-ph"><h3 class="h">Compliance &amp; screening</h3><span class="mono">5 systems · logo slots</span></div>
+<div class="ig-w">
+<div data-picture-slot="contain" class="ph lg" style="width:100%;height:74px">LSEG World-Check</div>
+<div data-picture-slot="contain" class="ph lg" style="width:100%;height:74px">Dow Jones Risk &amp; Compliance</div>
+<div data-picture-slot="contain" class="ph lg" style="width:100%;height:74px">ComplyAdvantage</div>
+<div data-picture-slot="contain" class="ph lg" style="width:100%;height:74px">LexisNexis Bridger</div>
+<div data-picture-slot="contain" class="ph lg" style="width:100%;height:74px">OneTrust</div>
+</div>
+<div class="ig-f" aria-hidden="true"><span>Compliance &amp; screening</span><u><i></i><i></i></u><span class="hub">Salesforce org</span><u><i></i></u><span class="act">Agent action</span></div>
+<div class="ig-d">
+<div><span class="ilab">What flows</span><p>Sanctions and PEP screening, ongoing monitoring alerts, consent and privacy requests.</p></div>
+<div><span class="ilab">How we build it</span><p>Screen on create and on change; a hit opens a review case.</p></div>
+<div class="ig-u"><span class="ilab">What it unlocks</span><p>A deal pauses automatically until the hit is cleared.</p></div>
+</div>
+</div>
+<div class="ig-p" role="tabpanel" data-attr='{"class": "ig-p {{ig.c4}}"}'>
+<div class="ig-ph"><h3 class="h">Document generation</h3><span class="mono">6 systems · logo slots</span></div>
+<div class="ig-w">
+<div data-picture-slot="contain" class="ph lg" style="width:100%;height:74px">Conga Composer</div>
+<div data-picture-slot="contain" class="ph lg" style="width:100%;height:74px">Nintex DocGen</div>
+<div data-picture-slot="contain" class="ph lg" style="width:100%;height:74px">S-Docs</div>
+<div data-picture-slot="contain" class="ph lg" style="width:100%;height:74px">Formstack Documents</div>
+<div data-picture-slot="contain" class="ph lg" style="width:100%;height:74px">PandaDoc</div>
+<div data-picture-slot="contain" class="ph lg" style="width:100%;height:74px">Titan</div>
+</div>
+<div class="ig-f" aria-hidden="true"><span>Document generation</span><u><i></i><i></i></u><span class="hub">Salesforce org</span><u><i></i></u><span class="act">Agent action</span></div>
+<div class="ig-d">
+<div><span class="ilab">What flows</span><p>Reservation forms, SPAs, statements, NOCs and letters built from record data.</p></div>
+<div><span class="ilab">How we build it</span><p>Templates with merge fields, generated from a flow, a button or an agent action.</p></div>
+<div class="ig-u"><span class="ilab">What it unlocks</span><p>An agent issues a statement or a letter on request.</p></div>
+</div>
+</div>
+<div class="ig-p" role="tabpanel" data-attr='{"class": "ig-p {{ig.c5}}"}'>
+<div class="ig-ph"><h3 class="h">E-signature</h3><span class="mono">6 systems · logo slots</span></div>
+<div class="ig-w">
+<div data-picture-slot="contain" class="ph lg" style="width:100%;height:74px">DocuSign</div>
+<div data-picture-slot="contain" class="ph lg" style="width:100%;height:74px">Adobe Acrobat Sign</div>
+<div data-picture-slot="contain" class="ph lg" style="width:100%;height:74px">Signzy Contract360</div>
+<div data-picture-slot="contain" class="ph lg" style="width:100%;height:74px">Conga Sign</div>
+<div data-picture-slot="contain" class="ph lg" style="width:100%;height:74px">Zoho Sign</div>
+<div data-picture-slot="contain" class="ph lg" style="width:100%;height:74px">Dropbox Sign</div>
+</div>
+<div class="ig-f" aria-hidden="true"><span>E-signature</span><u><i></i><i></i></u><span class="hub">Salesforce org</span><u><i></i></u><span class="act">Agent action</span></div>
+<div class="ig-d">
+<div><span class="ilab">What flows</span><p>Envelopes sent from the record, signer status, the signed copy filed back.</p></div>
+<div><span class="ilab">How we build it</span><p>Send on stage change; webhooks update the status in real time.</p></div>
+<div class="ig-u"><span class="ilab">What it unlocks</span><p>An agent chases unsigned documents for you.</p></div>
+</div>
+</div>
+<div class="ig-p" role="tabpanel" data-attr='{"class": "ig-p {{ig.c6}}"}'>
+<div class="ig-ph"><h3 class="h">Payments</h3><span class="mono">9 systems · logo slots</span></div>
+<div class="ig-w">
+<div data-picture-slot="contain" class="ph lg" style="width:100%;height:74px">Network International</div>
+<div data-picture-slot="contain" class="ph lg" style="width:100%;height:74px">Telr</div>
+<div data-picture-slot="contain" class="ph lg" style="width:100%;height:74px">PayTabs</div>
+<div data-picture-slot="contain" class="ph lg" style="width:100%;height:74px">Checkout.com</div>
+<div data-picture-slot="contain" class="ph lg" style="width:100%;height:74px">Stripe</div>
+<div data-picture-slot="contain" class="ph lg" style="width:100%;height:74px">Amazon Payment Services</div>
+<div data-picture-slot="contain" class="ph lg" style="width:100%;height:74px">Magnati</div>
+<div data-picture-slot="contain" class="ph lg" style="width:100%;height:74px">Tap Payments</div>
+<div data-picture-slot="contain" class="ph lg" style="width:100%;height:74px">noqodi</div>
+</div>
+<div class="ig-f" aria-hidden="true"><span>Payments</span><u><i></i><i></i></u><span class="hub">Salesforce org</span><u><i></i></u><span class="act">Agent action</span></div>
+<div class="ig-d">
+<div><span class="ilab">What flows</span><p>Payment links, card and wallet payments, confirmations, refunds and receipts.</p></div>
+<div><span class="ilab">How we build it</span><p>Hosted payment page plus webhook; the receipt is posted to the ERP.</p></div>
+<div class="ig-u"><span class="ilab">What it unlocks</span><p>An agent sends a pay link and confirms the payment.</p></div>
+</div>
+</div>
+<div class="ig-p" role="tabpanel" data-attr='{"class": "ig-p {{ig.c7}}"}'>
+<div class="ig-ph"><h3 class="h">Email &amp; marketing</h3><span class="mono">7 systems · logo slots</span></div>
+<div class="ig-w">
+<div data-picture-slot="contain" class="ph lg" style="width:100%;height:74px">Microsoft 365</div>
+<div data-picture-slot="contain" class="ph lg" style="width:100%;height:74px">Gmail</div>
+<div data-picture-slot="contain" class="ph lg" style="width:100%;height:74px">Mailchimp</div>
+<div data-picture-slot="contain" class="ph lg" style="width:100%;height:74px">Twilio SendGrid</div>
+<div data-picture-slot="contain" class="ph lg" style="width:100%;height:74px">Amazon SES</div>
+<div data-picture-slot="contain" class="ph lg" style="width:100%;height:74px">Zoho Campaigns</div>
+<div data-picture-slot="contain" class="ph lg" style="width:100%;height:74px">HubSpot</div>
+</div>
+<div class="ig-f" aria-hidden="true"><span>Email &amp; marketing</span><u><i></i><i></i></u><span class="hub">Salesforce org</span><u><i></i></u><span class="act">Agent action</span></div>
+<div class="ig-d">
+<div><span class="ilab">What flows</span><p>Inbound email to case, outbound sends, engagement written back to the record.</p></div>
+<div><span class="ilab">How we build it</span><p>Email-to-case, API sends and engagement sync.</p></div>
+<div class="ig-u"><span class="ilab">What it unlocks</span><p>The Inbox Agent classifies mail and drafts replies.</p></div>
+</div>
+</div>
+<div class="ig-p" role="tabpanel" data-attr='{"class": "ig-p {{ig.c8}}"}'>
+<div class="ig-ph"><h3 class="h">Telephony &amp; CTI</h3><span class="mono">8 systems · logo slots</span></div>
+<div class="ig-w">
+<div data-picture-slot="contain" class="ph lg" style="width:100%;height:74px">Avaya</div>
+<div data-picture-slot="contain" class="ph lg" style="width:100%;height:74px">Cisco Webex Contact Center</div>
+<div data-picture-slot="contain" class="ph lg" style="width:100%;height:74px">Genesys Cloud</div>
+<div data-picture-slot="contain" class="ph lg" style="width:100%;height:74px">Amazon Connect</div>
+<div data-picture-slot="contain" class="ph lg" style="width:100%;height:74px">Twilio Flex</div>
+<div data-picture-slot="contain" class="ph lg" style="width:100%;height:74px">3CX</div>
+<div data-picture-slot="contain" class="ph lg" style="width:100%;height:74px">Ozonetel</div>
+<div data-picture-slot="contain" class="ph lg" style="width:100%;height:74px">Five9</div>
+</div>
+<div class="ig-f" aria-hidden="true"><span>Telephony &amp; CTI</span><u><i></i><i></i></u><span class="hub">Salesforce org</span><u><i></i></u><span class="act">Agent action</span></div>
+<div class="ig-d">
+<div><span class="ilab">What flows</span><p>Click-to-call, screen pop, call logs and recordings, IVR data.</p></div>
+<div><span class="ilab">How we build it</span><p>Open CTI adapter or the provider's Salesforce package.</p></div>
+<div class="ig-u"><span class="ilab">What it unlocks</span><p>The Voice Agent answers and routes calls.</p></div>
+</div>
+</div>
+<div class="ig-p" role="tabpanel" data-attr='{"class": "ig-p {{ig.c9}}"}'>
+<div class="ig-ph"><h3 class="h">WhatsApp &amp; messaging</h3><span class="mono">8 systems · logo slots</span></div>
+<div class="ig-w">
+<div data-picture-slot="contain" class="ph lg" style="width:100%;height:74px">WhatsApp Business Platform</div>
+<div data-picture-slot="contain" class="ph lg" style="width:100%;height:74px">Infobip</div>
+<div data-picture-slot="contain" class="ph lg" style="width:100%;height:74px">Twilio</div>
+<div data-picture-slot="contain" class="ph lg" style="width:100%;height:74px">Gupshup</div>
+<div data-picture-slot="contain" class="ph lg" style="width:100%;height:74px">Sinch</div>
+<div data-picture-slot="contain" class="ph lg" style="width:100%;height:74px">Vonage</div>
+<div data-picture-slot="contain" class="ph lg" style="width:100%;height:74px">360dialog</div>
+<div data-picture-slot="contain" class="ph lg" style="width:100%;height:74px">Unifonic</div>
+</div>
+<div class="ig-f" aria-hidden="true"><span>WhatsApp &amp; messaging</span><u><i></i><i></i></u><span class="hub">Salesforce org</span><u><i></i></u><span class="act">Agent action</span></div>
+<div class="ig-d">
+<div><span class="ilab">What flows</span><p>Two-way conversations, templates, notifications and opt-in status.</p></div>
+<div><span class="ilab">How we build it</span><p>Provider API into Salesforce messaging, with every thread on the record.</p></div>
+<div class="ig-u"><span class="ilab">What it unlocks</span><p>Agents talk to customers where they already are.</p></div>
+</div>
+</div>
+<div class="ig-p" role="tabpanel" data-attr='{"class": "ig-p {{ig.c10}}"}'>
+<div class="ig-ph"><h3 class="h">Lead sources &amp; portals</h3><span class="mono">7 systems · logo slots</span></div>
+<div class="ig-w">
+<div data-picture-slot="contain" class="ph lg" style="width:100%;height:74px">Property Finder</div>
+<div data-picture-slot="contain" class="ph lg" style="width:100%;height:74px">Bayut</div>
+<div data-picture-slot="contain" class="ph lg" style="width:100%;height:74px">dubizzle</div>
+<div data-picture-slot="contain" class="ph lg" style="width:100%;height:74px">Meta Lead Ads</div>
+<div data-picture-slot="contain" class="ph lg" style="width:100%;height:74px">Google Ads</div>
+<div data-picture-slot="contain" class="ph lg" style="width:100%;height:74px">TikTok Lead Generation</div>
+<div data-picture-slot="contain" class="ph lg" style="width:100%;height:74px">LinkedIn Lead Gen Forms</div>
+</div>
+<div class="ig-f" aria-hidden="true"><span>Lead sources &amp; portals</span><u><i></i><i></i></u><span class="hub">Salesforce org</span><u><i></i></u><span class="act">Agent action</span></div>
+<div class="ig-d">
+<div><span class="ilab">What flows</span><p>Leads from listing portals and ad platforms, campaign attribution and spend.</p></div>
+<div><span class="ilab">How we build it</span><p>API or webhook capture, de-duplication and routing in seconds.</p></div>
+<div class="ig-u"><span class="ilab">What it unlocks</span><p>The Lead Qualification Agent replies while the lead is still warm.</p></div>
+</div>
+</div>
+<div class="ig-p" role="tabpanel" data-attr='{"class": "ig-p {{ig.c11}}"}'>
+<div class="ig-ph"><h3 class="h">Storage &amp; documents</h3><span class="mono">5 systems · logo slots</span></div>
+<div class="ig-w">
+<div data-picture-slot="contain" class="ph lg" style="width:100%;height:74px">Microsoft SharePoint</div>
+<div data-picture-slot="contain" class="ph lg" style="width:100%;height:74px">OneDrive</div>
+<div data-picture-slot="contain" class="ph lg" style="width:100%;height:74px">Google Drive</div>
+<div data-picture-slot="contain" class="ph lg" style="width:100%;height:74px">Box</div>
+<div data-picture-slot="contain" class="ph lg" style="width:100%;height:74px">Amazon S3</div>
+</div>
+<div class="ig-f" aria-hidden="true"><span>Storage &amp; documents</span><u><i></i><i></i></u><span class="hub">Salesforce org</span><u><i></i></u><span class="act">Agent action</span></div>
+<div class="ig-d">
+<div><span class="ilab">What flows</span><p>Files stored once and linked to the record, with a folder per unit or customer.</p></div>
+<div><span class="ilab">How we build it</span><p>Metadata in Salesforce, the files in your own storage.</p></div>
+<div class="ig-u"><span class="ilab">What it unlocks</span><p>An agent finds and shares the right document.</p></div>
+</div>
+</div>
+<div class="ig-p" role="tabpanel" data-attr='{"class": "ig-p {{ig.c12}}"}'>
+<div class="ig-ph"><h3 class="h">Middleware &amp; data</h3><span class="mono">8 systems · logo slots</span></div>
+<div class="ig-w">
+<div data-picture-slot="contain" class="ph lg" style="width:100%;height:74px">MuleSoft</div>
+<div data-picture-slot="contain" class="ph lg" style="width:100%;height:74px">Boomi</div>
+<div data-picture-slot="contain" class="ph lg" style="width:100%;height:74px">Informatica</div>
+<div data-picture-slot="contain" class="ph lg" style="width:100%;height:74px">SAP Integration Suite</div>
+<div data-picture-slot="contain" class="ph lg" style="width:100%;height:74px">Azure Logic Apps</div>
+<div data-picture-slot="contain" class="ph lg" style="width:100%;height:74px">Workato</div>
+<div data-picture-slot="contain" class="ph lg" style="width:100%;height:74px">Snowflake</div>
+<div data-picture-slot="contain" class="ph lg" style="width:100%;height:74px">Microsoft Power BI</div>
+</div>
+<div class="ig-f" aria-hidden="true"><span>Middleware &amp; data</span><u><i></i><i></i></u><span class="hub">Salesforce org</span><u><i></i></u><span class="act">Agent action</span></div>
+<div class="ig-d">
+<div><span class="ilab">What flows</span><p>Orchestration, bulk and event-driven sync, warehouse and BI feeds.</p></div>
+<div><span class="ilab">How we build it</span><p>Your integration platform or ours, with monitored queues and retries.</p></div>
+<div class="ig-u"><span class="ilab">What it unlocks</span><p>One reliable pipeline sits behind every agent action.</p></div>
+</div>
+</div>
+</div>
+</div>
+<p class="cap rv" style="margin:0;font-size:13px">Don't see yours? If it has an API, a file drop or a database, we can connect it.</p>
+</div>
+</section>
+
+<section class="sec" id="mobile" style="padding-top:20px">
+<div class="wrap srow c-amber">
+<div style="display:flex;flex-direction:column;gap:20px;align-items:flex-start">
+<span class="snum rv" aria-hidden="true">03</span>
+<span class="eyebrow rv"><i></i>Mobile apps</span>
+<h2 class="h rv rv-s" style="font-size:clamp(30px,3.2vw,46px)">Apps your customers, brokers and site teams actually open.</h2>
+<p class="muted rv" style="margin:0;font-size:17.5px;max-width:560px">iOS and Android apps on top of your org: same data, same rules, and the same agents where they help. We handle the builds, store submission and updates.</p>
+<div class="dll rv" role="tablist" aria-label="Mobile app use cases" style="--dur:6.5s">
+<button class="dlb on" role="tab" data-attr='{"class": "dlb {{mb.c0}}", "aria-selected": "{{mb.e0}}"}' data-ev="click:mb.p0"><b>Bill payments</b><span>Instalments, service charges, statements and receipts</span></button>
+<button class="dlb" role="tab" data-attr='{"class": "dlb {{mb.c1}}", "aria-selected": "{{mb.e1}}"}' data-ev="click:mb.p1"><b>Appointments</b><span>Viewing, handover and key-collection slots</span></button>
+<button class="dlb" role="tab" data-attr='{"class": "dlb {{mb.c2}}", "aria-selected": "{{mb.e2}}"}' data-ev="click:mb.p2"><b>Service requests</b><span>Raise with a photo, follow it to closure</span></button>
+<button class="dlb" role="tab" data-attr='{"class": "dlb {{mb.c3}}", "aria-selected": "{{mb.e3}}"}' data-ev="click:mb.p3"><b>Broker commissions</b><span>Live inventory, lead registration, commission status</span></button>
+<button class="dlb" role="tab" data-attr='{"class": "dlb {{mb.c4}}", "aria-selected": "{{mb.e4}}"}' data-ev="click:mb.p4"><b>Site &amp; field work</b><span>Inspections, snags and site visits logged to the unit</span></button>
+<button class="dlb" role="tab" data-attr='{"class": "dlb {{mb.c5}}", "aria-selected": "{{mb.e5}}"}' data-ev="click:mb.p5"><b>Alerts &amp; agent chat</b><span>Push messages from Salesforce events, and an agent in the app</span></button>
+</div>
+</div>
+<div class="rv rv-r" style="display:flex;flex-direction:column;align-items:center">
+<div class="ph-wrap" style="width:100%;height:572px" role="img" aria-label="A phone cycling through six app screens: payments, appointments, service requests, broker commissions, field work and alerts">
+<div class="ph-glow" aria-hidden="true"></div>
+<div aria-hidden="true" style="position:absolute;inset:0;transform-style:preserve-3d">
+<div class="phone" style="left:50%;top:14px;margin-left:-96px;transform:rotateY(-16deg) rotateX(5deg) rotateZ(1.500deg);animation:bob 7s ease-in-out infinite"><div class="scr"><span class="isl"></span>
+
+<div class="app mb-s on" data-attr='{"class": "app mb-s {{mb.c0}}"}'>
+<div class="aph"><span>Payments</span><span class="pill" style="background:rgba(255,255,255,.08);color:#C3CAD8">B‑1204</span></div>
+<div class="ac"><small>Amount due</small><b style="font-size:22px">AED 48,750</b><em>Instalment 4 of 7 · due 1 Jan 2027</em></div>
+<div class="arow"><span>Service charge · Q1</span><i class="w">AED 3,200</i></div>
+<div class="arow"><span>Statement · December</span><i>PDF</i></div>
+<div class="apay"><span>Card ending 4417</span><span>Change</span></div>
+<span class="abtn pressb" style="animation-duration:6.5s">Pay AED 48,750</span>
+<div class="aok vz vz5"><b></b><span>Payment received</span><small>Receipt emailed · statement updated</small></div>
+</div>
+
+<div class="app mb-s" data-attr='{"class": "app mb-s {{mb.c1}}"}'>
+<div class="aph"><span>Book a slot</span><span class="pill" style="background:rgba(255,255,255,.08);color:#C3CAD8">B‑1204</span></div>
+<div class="ac"><small>You are cleared for handover</small><b>Harbour Point · Tower B</b><em>Payments and documents complete</em></div>
+<div class="aseg"><span class="on">Handover</span><span>Viewing</span><span>Keys</span></div>
+<div class="ical"><span>Mon<b>9</b></span><span>Tue<b>10</b></span><span class="s">Wed<b>11</b></span><span>Thu<b>12</b></span><span>Fri<b>13</b></span></div>
+<div class="aslots"><span>09:30</span><span class="s">10:30</span><span>12:00</span><span>15:00</span></div>
+<span class="abtn pressb" style="animation-duration:6.5s">Confirm · Wed 11, 10:30</span>
+<div class="arow vz vz5"><span>Booked · added to your calendar</span><i>Done</i></div>
+</div>
+
+<div class="app mb-s" data-attr='{"class": "app mb-s {{mb.c2}}"}'>
+<div class="aph"><span>Service request</span><span class="pill" style="background:rgba(255,255,255,.08);color:#C3CAD8">#2291</span></div>
+<div class="aphoto"><span>PHOTO</span><div><b>Kitchen · tap leaking</b><em>Reported today, 09:12</em></div></div>
+<div class="asteps"><span class="d">Submitted</span><span class="d">Assigned to a technician</span><span class="c">Visit · Thursday 14:00</span><span>Closed</span></div>
+<div class="arow vz vz4"><span>Technician is on the way</span><i class="w">Live</i></div>
+<div class="agrid"><span class="c-amber">Add photo</span><span class="c-cyan">Message us</span></div>
+</div>
+
+<div class="app mb-s c-blue" data-attr='{"class": "app mb-s c-blue {{mb.c3}}"}'>
+<div class="aph"><span>Commissions</span><span class="pill" style="background:rgba(90,157,255,.18);color:#9CCBFF">Broker</span></div>
+<div class="ac"><small>This quarter</small><b style="font-size:22px">AED 84,600</b><em>3 approved · 1 pending</em><div class="ibar" style="flex:none"><b style="animation-duration:6.5s"></b></div></div>
+<div class="arow"><span>B‑0704 · Harbour Point</span><i>Approved</i></div>
+<div class="arow"><span>C‑0911 · Harbour Point</span><i class="w">Invoice due</i></div>
+<div class="arow"><span>A‑1502 · Marina Walk</span><i>Paid</i></div>
+<div class="agrid"><span class="c-blue">Live inventory</span><span class="c-amber">Register a lead</span></div>
+</div>
+
+<div class="app mb-s" data-attr='{"class": "app mb-s {{mb.c4}}"}'>
+<div class="aph"><span>Site visit</span><span class="pill" style="background:rgba(247,178,61,.16);color:#F7B23D">Field</span></div>
+<div class="ac"><small>Unit</small><b>B‑1204 · Harbour Point</b><em>Pre-handover inspection</em></div>
+<div class="arow"><span>Kitchen · tap loose</span><i class="w">Snag</i></div>
+<div class="arow"><span>Balcony door</span><i>Passed</i></div>
+<div class="arow"><span>AC commissioning</span><i>Passed</i></div>
+<div class="agrid"><span class="c-amber">Add photo</span><span class="c-cyan">Add note</span></div>
+<span class="abtn pressb" style="animation-duration:6.5s">Log snag to Salesforce</span>
+</div>
+
+<div class="app mb-s" data-attr='{"class": "app mb-s {{mb.c5}}"}'>
+<div class="aph"><span>Updates</span><span class="pill" style="background:rgba(61,220,151,.14);color:#7BE8B6">2 new</span></div>
+<div class="apush vz vz1"><b>Instalment due in 7 days</b><em>AED 48,750 · tap to pay</em></div>
+<div class="apush vz vz3"><b>Handover slot confirmed</b><em>Wed 11 · 10:30 · Tower B lobby</em></div>
+<span class="bub b-in vz vz4" style="font-size:11px">Can I move it to Thursday?</span>
+<span class="bub b-out vz vz5" style="font-size:11px">Done. Thursday 10:30 is yours.</span>
+<div class="apay" style="margin-top:auto"><span>Ask about your unit…</span><span>Send</span></div>
+</div>
+
+<div class="atab"><i class="" data-attr='{"class": "{{mb.t0}}"}'></i><i class="" data-attr='{"class": "{{mb.t1}}"}'></i><i class="" data-attr='{"class": "{{mb.t2}}"}'></i><i class="" data-attr='{"class": "{{mb.t3}}"}'></i></div>
+</div></div>
+<span class="pchip" style="left:0;top:30%"><span data-t="mbA"></span></span>
+<span class="pchip" style="right:0;bottom:7%;animation-delay:-3s"><span data-t="mbB"></span></span>
+</div>
+</div>
+<div class="cs-foot c-amber" style="margin-top:0;justify-content:center;gap:24px"><div class="cdots"><button class="on" aria-label="Bill payments" data-attr='{"class": "{{mb.c0}}"}' data-ev="click:mb.p0"></button><button class="" aria-label="Appointments" data-attr='{"class": "{{mb.c1}}"}' data-ev="click:mb.p1"></button><button class="" aria-label="Service requests" data-attr='{"class": "{{mb.c2}}"}' data-ev="click:mb.p2"></button><button class="" aria-label="Broker commissions" data-attr='{"class": "{{mb.c3}}"}' data-ev="click:mb.p3"></button><button class="" aria-label="Site and field work" data-attr='{"class": "{{mb.c4}}"}' data-ev="click:mb.p4"></button><button class="" aria-label="Alerts and agent chat" data-attr='{"class": "{{mb.c5}}"}' data-ev="click:mb.p5"></button></div><span class="cap">Illustrative screens · fictional data</span></div>
+</div>
+</div>
+</section>
+
+<section class="sec" id="portals" style="padding-top:20px">
+<div class="wrap srow flip c-indigo">
+<div style="display:flex;flex-direction:column;gap:20px;align-items:flex-start">
+<span class="snum rv" aria-hidden="true">04</span>
+<span class="eyebrow rv"><i></i>Customer &amp; broker portals</span>
+<h2 class="h rv rv-s" style="font-size:clamp(30px,3.2vw,46px)">Self-service that takes work off your teams.</h2>
+<p class="muted rv" style="margin:0;font-size:17.5px;max-width:560px">Portals on Experience Cloud, designed around what customers and brokers come to do, and a natural home for your agents.</p>
+<ul class="dl rv">
+<li><b>Customer portal</b><span>Statements, payments, documents and service requests</span></li>
+<li><b>Broker portal</b><span>Inventory, lead registration, commissions and documents</span></li>
+<li><b>Sign-in</b><span>UAE PASS alongside standard login</span></li>
+<li style="border-bottom:1px solid rgba(255,255,255,.08)"><b>Agents built in</b><span>Service and sales agents answer inside the portal</span></li>
+</ul>
+</div>
+<div class="mock-wrap rv rv-l" aria-hidden="true">
+<div class="mock ml c-indigo">
+<div class="mock-h"><span style="display:flex;gap:6px"><i style="width:9px;height:9px;border-radius:50%;background:#2A3350"></i><i style="width:9px;height:9px;border-radius:50%;background:#2A3350"></i><i style="width:9px;height:9px;border-radius:50%;background:#2A3350"></i></span><span class="mono">portal.<span class="todo" title="Sample data, replace">yourdomain.ae</span></span><span class="pill" style="background:rgba(147,166,255,.16);color:#C3CEFF">Illustrative</span></div>
+<div style="display:grid;grid-template-columns:116px minmax(0,1fr);gap:14px">
+<div class="pside"><span class="on">Overview</span><span>Payments</span><span>Documents</span><span>Requests</span><span>Handover</span></div>
+<div style="display:flex;flex-direction:column;gap:10px">
+<div class="ac"><small>Next instalment</small><b>AED 48,750</b><em>Due 1 Jan 2027</em><span class="abtn">Pay now</span></div>
+<div class="arow"><span>Statement · December</span><i>Ready</i></div>
+<div class="arow"><span>Service request #2291</span><i class="w">In progress</i></div>
+<div class="shim" style="height:14px;border-radius:6px"></div>
+</div>
+</div>
+<svg class="cur" width="22" height="22" viewBox="0 0 24 24" style="right:26%;bottom:30%"><path d="M5 3l14 8-6 2-2 6z" fill="#F4F6FA" stroke="#05070F" stroke-width="1"></path></svg>
+</div>
+</div>
+</div>
+</section>
+
+<section class="sec" id="health" style="padding-top:20px">
+<div class="wrap srow c-green">
+<div style="display:flex;flex-direction:column;gap:20px;align-items:flex-start">
+<span class="snum rv" aria-hidden="true">05</span>
+<span class="eyebrow rv"><i></i>Health check, rescue &amp; managed services</span>
+<h2 class="h rv rv-s" style="font-size:clamp(30px,3.2vw,46px)">Is your org ready for AI? Find out in 10 days.</h2>
+<p class="muted rv" style="margin:0;font-size:17.5px;max-width:560px">A fixed-fee review of your data model, automation, security, integrations, technical debt, licences and adoption. If something is broken, we fix it. If you want it looked after, we run it month to month.</p>
+<div class="chips rv"><span>Health score</span><span>AI-readiness score</span><span>Risk register</span><span>30/60/90-day plan</span></div>
+<div class="rv" style="display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px">
+<a class="btn btn-solid" href="packages.html">Book a health check <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+<span class="mono" style="font-size:13px;color:#A2ACBE">Fixed fee · <span class="todo">[PRICE]</span> AED</span>
+</div>
+</div>
+<div class="mock-wrap rv rv-r" aria-hidden="true">
+<div class="mock mr c-green">
+<div class="mock-h"><span class="mono">ORG HEALTH REVIEW</span><span class="pill" style="background:rgba(61,220,151,.14);color:#7BE8B6">Day 10 of 10</span></div>
+<div class="viz vhealth c-green" style="height:auto;padding:26px 18px;gap:34px">
+<div class="gauge" style="width:140px;height:140px"><span>ORG<br>HEALTH</span></div>
+<ul class="chk"><li>Data model</li><li>Automation</li><li>Security</li><li>Integrations</li><li>Technical debt</li><li>Licences</li><li>Adoption</li></ul>
+</div>
+<div class="mock-h"><span class="mono">ISSUES BY AREA</span><span class="mono">ILLUSTRATIVE</span></div>
+<div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="sec" id="talent" style="padding-top:20px">
+<div class="wrap c-coral" style="display:flex;flex-direction:column;gap:44px">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px">
+<div style="display:flex;flex-direction:column;gap:18px;max-width:720px;align-items:flex-start">
+<span class="snum rv" aria-hidden="true">06</span>
+<span class="eyebrow rv"><i></i>AI-ready talent</span>
+<h2 class="h rv rv-s" style="font-size:clamp(30px,3.2vw,46px)">Engineers and architects inside your team, in weeks.</h2>
+<p class="muted rv" style="margin:0;font-size:17.5px">Monthly contracts for the skills that are hardest to hire. Every placement is vetted by our architects and backed by our team.</p>
+</div>
+<a class="btn btn-ghost rv" href="packages.html">Request a profile <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</div>
+<div class="cards stag">
+<div class="card c-orange rv rv-f" style="min-height:0"><span class="glyph"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.500 2.500M15.500 15.500L18 18M6 18l2.500-2.500M15.500 8.500L18 6"></path></svg></span><h3 class="h" style="font-size:20px;margin-top:6px">Agentforce Engineer</h3><p class="muted" style="margin:0;font-size:15px">Builds topics, actions, prompts and tests. Deploys and tunes agents.</p></div>
+<div class="card c-amber rv rv-f" style="min-height:0"><span class="glyph"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><circle cx="12" cy="12" r="4.5"></circle><circle cx="12" cy="12" r="1"></circle></svg></span><h3 class="h" style="font-size:20px;margin-top:6px">AI Forward-Deployed Engineer</h3><p class="muted" style="margin:0;font-size:15px">Sits with your business teams, finds agent use cases and ships them fast.</p></div>
+<div class="card c-blue rv rv-f" style="min-height:0"><span class="glyph"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"></path><path d="M3 13l9 5 9-5"></path></svg></span><h3 class="h" style="font-size:20px;margin-top:6px">Salesforce Developer</h3><p class="muted" style="margin:0;font-size:15px">Apex, LWC, Flows and integrations.</p></div>
+<div class="card c-cyan rv rv-f" style="min-height:0"><span class="glyph"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2.5"></rect><path d="M3 9h18"></path></svg></span><h3 class="h" style="font-size:20px;margin-top:6px">Salesforce Admin</h3><p class="muted" style="margin:0;font-size:15px">Configuration, users, reports and releases.</p></div>
+<div class="card c-indigo rv rv-f" style="min-height:0"><span class="glyph"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.500-3.200 7.800-8 9-4.800-1.200-8-4.500-8-9V6z"></path><path d="M9 12l2 2 4-4"></path></svg></span><h3 class="h" style="font-size:20px;margin-top:6px">Solution Architect</h3><p class="muted" style="margin:0;font-size:15px">Design authority, vendor oversight and roadmap.</p></div>
+<div class="card c-coral rv rv-f" style="min-height:0"><span class="glyph"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"></circle><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 5a3 3 0 0 1 0 6M18 14c1.8.7 3 2.5 3 6"></path></svg></span><h3 class="h" style="font-size:20px;margin-top:6px">Why us, not a recruiter</h3><p class="muted" style="margin:0;font-size:15px">Interviewed by senior architects, backed by our team for reviews and escalation, trained on our agent patterns.</p></div>
+</div>
+<div class="proc stag">
+<div class="pst rv"><div class="pst-h"><span class="pst-n">1</span><span class="pst-rail"></span><span class="pst-i"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"></path><path d="M14 3v4h4M10 12h5M10 16h5"></path></svg></span></div><h3 class="h">Share the role</h3><p>Skills, start date and how long you need them.</p><dl><div><dt>You</dt><dd>Send the role, or just the problem</dd></div><div><dt>We</dt><dd>Reply with fit and a monthly rate</dd></div></dl><span class="pst-t">Day 0</span></div>
+<div class="pst rv"><div class="pst-h"><span class="pst-n">2</span><span class="pst-rail"></span><span class="pst-i"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"></circle><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 5a3 3 0 0 1 0 6M18 14c1.8.7 3 2.5 3 6"></path></svg></span></div><h3 class="h">Shortlist in <span class="todo">[N]</span> days</h3><p>Profiles our architects have already interviewed.</p><dl><div><dt>You</dt><dd>Choose who you want to meet</dd></div><div><dt>We</dt><dd>Send CVs with our technical notes</dd></div></dl><span class="pst-t"><span class="todo">[N]</span> days</span></div>
+<div class="pst rv"><div class="pst-h"><span class="pst-n">3</span><span class="pst-rail"></span><span class="pst-i"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path></svg></span></div><h3 class="h">You interview</h3><p>Meet the people, not a sales rep.</p><dl><div><dt>You</dt><dd>Interview and decide</dd></div><div><dt>We</dt><dd>Set up the calls and step back</dd></div></dl><span class="pst-t">Your decision</span></div>
+<div class="pst rv"><div class="pst-h"><span class="pst-n">4</span><span class="pst-rail end"></span><span class="pst-i"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15c-1.500-3-1.500-8 3-11 3 0 5 2 5 5-3 4.500-8 4.500-11 3z"></path><path d="M9 12l-4 1 2-4M12 15l-1 4 4-2"></path><circle cx="15.500" cy="8.500" r="1.200"></circle></svg></span></div><h3 class="h">Start</h3><p>Monthly PO. Scale up or down.</p><dl><div><dt>You</dt><dd>Direct the day-to-day work</dd></div><div><dt>We</dt><dd>Stay on for reviews and escalation</dd></div></dl><span class="pst-t">Replacement terms: <span class="todo">[TERMS]</span></span></div>
+</div>
+</div>
+</section>
+
+<section class="sec" id="how" style="padding-top:20px">
+<div class="wrap" style="display:flex;flex-direction:column;gap:40px">
+<div style="display:flex;flex-direction:column;gap:16px;max-width:760px">
+<span class="eyebrow rv"><i></i>How we work</span>
+<h2 class="h rv rv-s" style="font-size:clamp(34px,3.6vw,52px)">Scoped, written down, built. Then improved, continuously.</h2>
+<p class="muted rv" style="margin:0;font-size:18px">The same loop whether it's an agent, an integration, a portal or an app. Go-live is the middle of the work, not the end of it.</p>
+</div>
+<div class="cyc">
+<div class="cy-wrap rv rv-z">
+<svg class="cy-ring" viewBox="0 0 340 340" aria-hidden="true"><defs><linearGradient id="cyg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F9B233"></stop><stop offset=".4" stop-color="#F0703F"></stop><stop offset=".75" stop-color="#3D8DFF"></stop><stop offset="1" stop-color="#2BCBF6"></stop></linearGradient></defs><circle class="r1" cx="170" cy="170" r="130"></circle><circle class="r2" cx="170" cy="170" r="160"></circle></svg>
+<div class="cy-tail" aria-hidden="true"></div>
+<div class="cy-core" aria-hidden="true"><svg viewBox="0 0 100 140" width="30" height="42" aria-hidden="true"><path fill="url(#mkL)" d="M50 36A50 50 0 0 0 50 136L50 106A20 20 0 0 1 50 66Z"></path><path fill="url(#mkR)" d="M50 66A20 20 0 0 1 50 106L50 136A50 50 0 0 0 100 86L100 10Q100 5 95 5C70 5 50 14 50 36Z"></path></svg><b>Continuous</b><small>every release feeds the next</small></div>
+<button class="cy-n on" style="transform:translate(-50%,-50%) translate(0.0px,-160.0px)" aria-label="Discover" data-attr='{"class": "cy-n {{cy.c0}}", "aria-pressed": "{{cy.e0}}"}' data-ev="click:cy.p0">1</button>
+<span class="cy-l on" style="transform:translate(-50%,-50%) translate(0.0px,-206.0px)" aria-hidden="true" data-attr='{"class": "cy-l {{cy.c0}}"}'>Discover</span>
+<button class="cy-n" style="transform:translate(-50%,-50%) translate(138.6px,-80.0px)" aria-label="Design" data-attr='{"class": "cy-n {{cy.c1}}", "aria-pressed": "{{cy.e1}}"}' data-ev="click:cy.p1">2</button>
+<span class="cy-l" style="transform:translate(0,-50%) translate(178.6px,-80.0px)" aria-hidden="true" data-attr='{"class": "cy-l {{cy.c1}}"}'>Design</span>
+<button class="cy-n" style="transform:translate(-50%,-50%) translate(138.6px,80.0px)" aria-label="Build" data-attr='{"class": "cy-n {{cy.c2}}", "aria-pressed": "{{cy.e2}}"}' data-ev="click:cy.p2">3</button>
+<span class="cy-l" style="transform:translate(0,-50%) translate(178.6px,80.0px)" aria-hidden="true" data-attr='{"class": "cy-l {{cy.c2}}"}'>Build</span>
+<button class="cy-n" style="transform:translate(-50%,-50%) translate(0.0px,160.0px)" aria-label="Launch" data-attr='{"class": "cy-n {{cy.c3}}", "aria-pressed": "{{cy.e3}}"}' data-ev="click:cy.p3">4</button>
+<span class="cy-l" style="transform:translate(-50%,-50%) translate(0.0px,206.0px)" aria-hidden="true" data-attr='{"class": "cy-l {{cy.c3}}"}'>Launch</span>
+<button class="cy-n" style="transform:translate(-50%,-50%) translate(-138.6px,80.0px)" aria-label="Run" data-attr='{"class": "cy-n {{cy.c4}}", "aria-pressed": "{{cy.e4}}"}' data-ev="click:cy.p4">5</button>
+<span class="cy-l" style="transform:translate(-100%,-50%) translate(-178.6px,80.0px)" aria-hidden="true" data-attr='{"class": "cy-l {{cy.c4}}"}'>Run</span>
+<button class="cy-n" style="transform:translate(-50%,-50%) translate(-138.6px,-80.0px)" aria-label="Improve" data-attr='{"class": "cy-n {{cy.c5}}", "aria-pressed": "{{cy.e5}}"}' data-ev="click:cy.p5">6</button>
+<span class="cy-l" style="transform:translate(-100%,-50%) translate(-178.6px,-80.0px)" aria-hidden="true" data-attr='{"class": "cy-l {{cy.c5}}"}'>Improve</span>
+</div>
+<div class="cy-info rv rv-r" aria-live="polite">
+<x-for data-for="phases" data-as="ph">
+<x-if data-if="ph.active">
+<div class="slide" style="display:flex;flex-direction:column;gap:16px;align-items:flex-start">
+<span class="cy-k" aria-hidden="true"><span data-t="ph.n"></span></span>
+<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><h3 class="h" style="font-size:34px"><span data-t="ph.name"></span></h3><span class="pill" style="background:rgba(255,255,255,.07);color:#C3CAD8;font-size:12px"><span data-t="ph.out"></span></span></div>
+<p style="margin:0;font-size:18px;line-height:1.55;color:#C9D0DD;max-width:480px"><span data-t="ph.text"></span></p>
+<span class="cap" style="font-size:12.5px"><span data-t="ph.next"></span></span>
+</div>
+</x-if>
+</x-for>
+</div>
+</div>
+</div>
+</section>
+
+<section style="padding:0 0 96px">
+<div class="wrap">
+<div class="cta rv rv-z">
+<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:32px">
+<div style="display:flex;flex-direction:column;gap:16px;max-width:680px">
+<span class="eyebrow"><i></i>On top of the stack</span>
+<h2 class="h" style="font-size:clamp(32px,3.6vw,52px)">And when the foundation is right: <span class="gt">agents.</span></h2>
+<p class="muted" style="margin:0;font-size:18px">Twelve packaged Agentforce agents, each live in six weeks on the org, integrations and apps above.</p>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn btn-ai mag" href="agentforce.html">Open the Agent Library</a><a class="btn btn-solid" href="packages.html">Book a call</a></div>
+</div>
+</div>
+</div>
+</section>
+</main>
+
+<footer class="foot">
+<div class="wrap" style="display:flex;flex-direction:column;gap:56px">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:48px">
+<div style="display:flex;flex-direction:column;gap:16px;max-width:320px">
+<a class="brand" href="index.html" aria-label="Deepcloud home"><svg viewBox="0 0 100 140" width="20" height="28" aria-hidden="true"><path fill="url(#mkL)" d="M50 36A50 50 0 0 0 50 136L50 106A20 20 0 0 1 50 66Z"></path><path fill="url(#mkR)" d="M50 66A20 20 0 0 1 50 106L50 136A50 50 0 0 0 100 86L100 10Q100 5 95 5C70 5 50 14 50 36Z"></path></svg><span>Deepcloud</span></a>
+<p class="muted" style="margin:0;font-size:14.5px">Salesforce consulting for the UAE &amp; GCC: implementation, Agentforce, integrations and mobile apps. Real estate first.</p>
+</div>
+<div class="fcols" style="flex:1;max-width:780px">
+<div><h4>Services</h4><a href="services.html">Implementation</a><a href="services.html">Integrations</a><a href="services.html">Mobile apps</a><a href="services.html">Portals</a><a href="services.html">Managed services</a><a href="services.html">Talent</a></div>
+<div><h4>Agentforce</h4><a href="agentforce.html">Agent Library</a><a href="demo.html">Live demo</a><a href="packages.html">Readiness</a><a href="index.html">AgentOps</a><a href="index.html">Trust &amp; governance</a></div>
+<div><h4>Company</h4><a href="real-estate.html">Real Estate</a><a href="packages.html">Packages</a><a href="about.html">About &amp; work</a><a href="index.html">Insights</a></div>
+<div><h4>Contact</h4><span><span class="todo" title="Sample data, replace">hello@yourdomain.ae</span></span><span><span class="todo" title="Sample data, replace">+971 4 000 0000</span></span><span><span class="todo" title="Sample data, replace">Office 000, Tower Name, Dubai, UAE</span></span><a href="index.html">LinkedIn</a></div>
+</div>
+</div>
+<div class="mono" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-top:24px;border-top:1px solid rgba(255,255,255,.07);font-size:12px;color:#8A95AB">
+<span>© 2026 Deepcloud · Trade licence <span class="todo" title="Sample data, replace">0000000</span> · <a href="index.html" style="color:#A2ACBE">Privacy (PDPL)</a></span>
+<span>Agentforce and Salesforce are trademarks of Salesforce, Inc.</span>
+</div>
+</div>
+<span class="fword" aria-hidden="true">Deepcloud</span>
+</footer>
+
+<a class="launch" href="demo.html" aria-label="Ask our agent"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path></svg></span><span class="lbl">Ask our agent</span></a>
+<div class="cglow" aria-hidden="true"></div>
+
+</div>
+<script src="dcmini.js"></script>
+<script>
+class Component extends DCLogic {
+  componentDidMount() { this.fxInit(); if (this.pageMount) this.pageMount(); }
+  componentWillUnmount() { this.fxDone(); if (this.pageUnmount) this.pageUnmount(); }
+  renderVals() { return Object.assign({}, this.fxVals(), this.pageVals ? this.pageVals() : {}); }
+  fxInit() {
+    const root = this._root || document.querySelector('.site');
+    if (!root) return;
+    const doc = root.ownerDocument || document;
+    const win = doc.defaultView || window;
+    let reduce = false;
+    try { reduce = win.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+    this._reduce = reduce;
+    const scrolls = doc.documentElement.scrollHeight > win.innerHeight * 1.2;
+    if (reduce || !scrolls || !('IntersectionObserver' in win)) return;
+    root.classList.add('fx-on');
+    const seen = new WeakSet();
+    this._io = new win.IntersectionObserver((ents) => {
+      ents.forEach((en) => {
+        if (en.isIntersecting) { en.target.classList.add('fx-in'); this._io.unobserve(en.target); }
+      });
+    }, { threshold: 0.06, rootMargin: '0px 0px -6% 0px' });
+    const scan = () => {
+      root.querySelectorAll('.rv').forEach((el) => {
+        if (!seen.has(el)) { seen.add(el); this._io.observe(el); }
+      });
+    };
+    scan();
+    if ('MutationObserver' in win) {
+      this._mo = new win.MutationObserver(scan);
+      this._mo.observe(root, { childList: true, subtree: true });
+    }
+  }
+  fxDone() {
+    if (this._io) this._io.disconnect();
+    if (this._mo) this._mo.disconnect();
+  }
+  fxVals() {
+    if (this._fxv) return this._fxv;
+    this._fxv = {
+      rootRef: (el) => { if (el) this._root = el; },
+      fxMove: (e) => {
+        const t = e.target;
+        if (!t || !t.closest || this._reduce) return;
+        const g = this._cg || (this._cg = e.currentTarget.querySelector('.cglow'));
+        if (g) {
+          g.style.opacity = '1';
+          g.style.transform = 'translate(' + (e.clientX - 260) + 'px,' + (e.clientY - 260) + 'px)';
+        }
+        const el = t.closest('.card,.acard,.pcard,.svc,.ref,.qcard,.tile');
+        if (el) {
+          const r = el.getBoundingClientRect();
+          const x = e.clientX - r.left;
+          const y = e.clientY - r.top;
+          const k = Math.min(1, 360 / Math.max(r.width, 1)) * 10;
+          el.style.setProperty('--x', x.toFixed(0) + 'px');
+          el.style.setProperty('--y', y.toFixed(0) + 'px');
+          el.style.setProperty('--ry', ((x / r.width - 0.5) * k).toFixed(2) + 'deg');
+          el.style.setProperty('--rx', ((0.5 - y / r.height) * k).toFixed(2) + 'deg');
+        }
+        const m = t.closest('.mag');
+        if (this._mag && this._mag !== m) { this._mag.style.transform = ''; this._mag = null; }
+        if (m) {
+          const r = m.getBoundingClientRect();
+          const dx = (e.clientX - r.left - r.width / 2) * 0.25;
+          const dy = (e.clientY - r.top - r.height / 2) * 0.35;
+          m.style.transform = 'translate(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px)';
+          this._mag = m;
+        }
+      }
+    };
+    return this._fxv;
+  }
+  pageMount() {
+    this._n = 0;
+    this._t = setInterval(() => {
+      this._n++;
+      const st = this.state || {};
+      const up = {};
+      if (!st.csM && this._n % 16 === 0) up.cs = ((st.cs || 0) + 1) % 5;
+      if (!st.mbM && this._n % 13 === 0) up.mb = ((st.mb || 0) + 1) % 6;
+      if (!st.igM && this._n % 11 === 0) up.ig = ((st.ig || 0) + 1) % 13;
+      if (!st.cyM && this._n % 5 === 0) up.cy = ((st.cy || 0) + 1) % 6;
+      if (Object.keys(up).length) this.setState(up);
+    }, 500);
+  }
+  pageUnmount() { clearInterval(this._t); }
+  pageVals() {
+    const st = this.state || {};
+    const mk = (key, n) => {
+      const cur = st[key] || 0;
+      const man = st[key + 'M'];
+      const o = {};
+      for (let i = 0; i < n; i++) {
+        o['c' + i] = i === cur ? (man ? 'on' : 'on auto') : '';
+        o['e' + i] = i === cur ? 'true' : 'false';
+        o['p' + i] = () => this.setState({ [key]: i, [key + 'M']: true });
+      }
+      return o;
+    };
+    const mb = mk('mb', 6);
+    const mcur = st.mb || 0;
+    const tab = [0, 1, 2, 3, 2, 0][mcur];
+    for (let i = 0; i < 4; i++) mb['t' + i] = i === tab ? 'on' : '';
+    const chips = [
+      ['Receipt posted to the ERP', 'Paid in two taps'],
+      ['Slot held in Salesforce', 'Calendar invite sent'],
+      ['Case opened with the photo', 'Customer sees every step'],
+      ['Commission read from Salesforce', 'No calls to sales admin'],
+      ['Snag saved to the unit record', 'Customer notified by push'],
+      ['Push sent by a Salesforce event', 'Agent answers in the app']
+    ][mcur];
+    const data = [
+      ['Discover', 'Scope & KPI', 'We map the process, the org and the data behind it, and agree what success is measured by.'],
+      ['Design', 'Blueprint', 'Architecture, scope and running costs on paper before anything is built.'],
+      ['Build', 'Tested release', 'Working software in short cycles, tested before it reaches your users.'],
+      ['Launch', 'Go-live', 'Release to real users with training and close support through the first weeks.'],
+      ['Run', 'Monthly report', 'Support, monitoring and fixes month to month, including AgentOps for agents.'],
+      ['Improve', 'Next backlog', 'Enhancements and optimisations from usage data and user feedback. They become the scope of the next cycle.']
+    ];
+    const ccur = st.cy || 0;
+    const phases = data.map((d, i) => ({
+      n: String(i + 1).padStart(2, '0'), name: d[0], out: d[1], text: d[2], active: i === ccur,
+      next: i === 5 ? 'Then back to Discover, with what we learned' : 'Next · ' + data[i + 1][0]
+    }));
+    return { cs: mk('cs', 5), mb: mb, ig: mk('ig', 13), cy: mk('cy', 6), mbA: chips[0], mbB: chips[1], phases: phases };
+  }
+}
+new Component()._boot(document.querySelector('.site'));
+</script>
+</body>
+</html>

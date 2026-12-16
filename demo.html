@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live demo — Deepcloud</title>
+<meta name="description" content="Talk to a live Agentforce demo agent running on a fictional real estate org.">
+<meta property="og:title" content="Live demo — Deepcloud">
+<meta property="og:description" content="Talk to a live Agentforce demo agent running on a fictional real estate org.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#05070F">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="site.css">
+<style>
+.demo-hero{position:relative;padding:72px 0 32px;overflow:clip;isolation:isolate}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.demo{position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(480px,100%),1fr));gap:32px;perspective:2200px}
+.dp{position:relative;border-radius:26px;background:linear-gradient(180deg,#121933,#0A0F20);transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.chatp{height:600px;display:flex;flex-direction:column;transform:rotateY(5deg);transform-origin:100% 50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),0 50px 100px -40px rgba(0,0,0,.9),0 0 80px -30px rgba(240,112,63,.6)}
+.recp{min-height:600px;display:flex;flex-direction:column;transform:rotateY(-5deg);transform-origin:0 50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),0 50px 100px -40px rgba(0,0,0,.9),0 0 80px -30px rgba(61,141,255,.7)}
+.demo:hover .dp{transform:none}
+.msgs{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column-reverse;gap:10px;padding:20px}
+.dbub{max-width:80%;padding:11px 15px;border-radius:18px;font-size:15px;line-height:1.5;animation:pop .35s cubic-bezier(.2,.7,.2,1) both}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+.d-me{align-self:flex-end;background:linear-gradient(135deg,#F48A3C,#E9663A);color:#1A0B03;border-bottom-right-radius:6px}
+.d-ai{align-self:flex-start;background:#1C2540;color:#E8ECF4;border-bottom-left-radius:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 20px 14px}
+.chipb{min-height:40px;padding:0 14px;border:0;border-radius:999px;background:rgba(61,141,255,.12);color:#B9DAFF;font:500 13.5px/1 Inter,system-ui,sans-serif;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(61,141,255,.4);transition:background-color .2s,transform .2s}
+.chipb:hover{background:rgba(61,141,255,.24);transform:translateY(-1px)}
+.composer{display:flex;gap:10px;padding:14px 16px 16px;border-top:1px solid rgba(255,255,255,.07)}
+.composer input{flex:1;min-height:48px;padding:0 16px;border-radius:14px;border:0;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);color:#E8ECF4;font:400 15px/1 Inter,system-ui,sans-serif;outline:none}
+.composer input:focus{box-shadow:inset 0 0 0 1px #3D8DFF,0 0 0 3px rgba(61,141,255,.25)}
+.composer input::placeholder{color:#7F8AA0}
+.recin{animation:recin .6s cubic-bezier(.2,.7,.2,1) both;display:flex;flex-direction:column;gap:0}
+@keyframes recin{from{opacity:0;transform:translateY(12px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+.frow{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid rgba(255,255,255,.06);font-size:14.5px}
+.frow>span:first-child{font:500 11.5px/1.6 "JetBrains Mono",ui-monospace,monospace;color:#8E99AF;letter-spacing:.06em;text-transform:uppercase}
+.frow>span:last-child{text-align:right}
+.trace{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tr{padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);display:flex;flex-direction:column;gap:3px}
+.tr>span:first-child{font:500 10.5px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.1em;color:#7F8AA0}
+.tr>span:last-child{font:500 12.5px/1.35 "JetBrains Mono",ui-monospace,monospace;color:#B9DAFF}
+.beam{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;display:grid;place-items:center;background:#0A0F1E;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),0 0 0 8px #05070F;z-index:3;transform:translateZ(80px)}
+.beam.busy{box-shadow:inset 0 0 0 1px rgba(255,255,255,.2),0 0 0 8px #05070F,0 0 40px 6px rgba(61,141,255,.7)}
+.beam.busy svg{animation:wob 1s ease-in-out infinite}
+@keyframes wob{0%,100%{transform:rotateY(-25deg)}50%{transform:rotateY(25deg)}}
+.empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;color:#7F8AA0;padding:40px}
+@media (max-width:1060px){.beam{display:none}.chatp,.recp{transform:none}}
+</style>
+</head>
+<body>
+<div class="site" data-ref="rootRef" data-ev="mousemove:fxMove">
+
+<header class="nav">
+<div class="nav-in">
+<a class="brand" href="index.html" aria-label="Deepcloud home">
+<svg viewBox="0 0 100 140" width="20" height="28" aria-hidden="true"><defs><linearGradient id="mkL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0673E"></stop><stop offset="1" stop-color="#F9BE3A"></stop></linearGradient><linearGradient id="mkR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B78F2"></stop><stop offset="1" stop-color="#13C8F3"></stop></linearGradient></defs><path fill="url(#mkL)" d="M50 36A50 50 0 0 0 50 136L50 106A20 20 0 0 1 50 66Z"></path><path fill="url(#mkR)" d="M50 66A20 20 0 0 1 50 106L50 136A50 50 0 0 0 100 86L100 10Q100 5 95 5C70 5 50 14 50 36Z"></path></svg>
+<span>Deepcloud</span>
+</a>
+<nav class="links" aria-label="Main">
+<div class="mm">
+<a class="mm-t" href="services.html">Services <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></a>
+<div class="mega"><div class="mega-in">
+<a href="services.html"><span class="mi c-blue"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"></path><path d="M3 13l9 5 9-5"></path></svg></span><span><b>Salesforce implementation</b><small>Sales, Service, Experience, Marketing, Data Cloud</small></span></a>
+<a href="agentforce.html"><span class="mi c-orange"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path></svg></span><span><b>Agentforce &amp; AI</b><small>Packaged agents, readiness, governance, AgentOps</small></span></a>
+<a href="services.html"><span class="mi c-cyan"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7H7a5 5 0 0 0 0 10h2M15 7h2a5 5 0 0 1 0 10h-2M8 12h8"></path></svg></span><span><b>Integrations</b><small>ERPs, SSO, KYC, e-signature, payments, CTI, WhatsApp</small></span></a>
+<a href="services.html"><span class="mi c-amber"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"></rect><path d="M11 18h2"></path></svg></span><span><b>Mobile apps</b><small>iOS and Android on your Salesforce data</small></span></a>
+<a href="services.html"><span class="mi c-indigo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2.5"></rect><path d="M3 9h18"></path></svg></span><span><b>Portals</b><small>Customer and broker portals</small></span></a>
+<a href="services.html"><span class="mi c-green"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2.5-6 4 12 2.5-6H21"></path></svg></span><span><b>Health check &amp; managed services</b><small>Review, rescue, support, enhancements</small></span></a>
+<a href="services.html"><span class="mi c-coral"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"></circle><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 5a3 3 0 0 1 0 6M18 14c1.8.7 3 2.5 3 6"></path></svg></span><span><b>AI-ready talent</b><small>Engineers and architects on monthly contracts</small></span></a>
+<a href="services.html"><span class="mi c-blue"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span><span><b>All services</b><small>See everything we build and run</small></span></a>
+</div></div>
+</div>
+<a href="agentforce.html">Agentforce</a>
+<a href="real-estate.html">Real Estate</a>
+<a href="packages.html">Packages</a>
+<a href="about.html">About &amp; work</a>
+</nav>
+<div class="ctas">
+<a class="btn btn-ai btn-sm" href="demo.html"><span class="dotk"></span>Try our live agent</a>
+<a class="btn btn-solid btn-sm" href="packages.html">Book a call</a>
+</div>
+<details class="mnav">
+<summary aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></summary>
+<div class="mnav-in">
+<a href="services.html">Services</a>
+<a href="agentforce.html">Agentforce</a>
+<a href="real-estate.html">Real Estate</a>
+<a href="packages.html">Packages</a>
+<a href="about.html">About &amp; work</a>
+<a href="demo.html">Try our live agent</a>
+<a href="packages.html">Book a call</a>
+</div>
+</details>
+<div class="progress" aria-hidden="true"></div>
+</div>
+</header>
+
+
+<main>
+<section class="demo-hero">
+<div class="hero-glow" aria-hidden="true"></div>
+<div class="wrap" style="display:flex;flex-direction:column;gap:20px;align-items:center;text-align:center">
+<span class="eyebrow up"><i></i>Live demo</span>
+<h1 class="h up" style="font-size:clamp(44px,5.2vw,76px);animation-delay:.08s">Talk to <span class="gt">our agent.</span></h1>
+<p class="muted up" style="margin:0;font-size:18.5px;max-width:640px;animation-delay:.16s">This is a real Agentforce agent running in our demo org. Ask it about a (fictional) apartment, a payment plan or a handover, and watch the Salesforce record update on the right.</p>
+<div class="up mono" style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;font-size:12px;color:#8E99AF;animation-delay:.24s"><span style="display:inline-flex;align-items:center;gap:8px"><span class="live"></span>Agent online</span><span>·</span><span>Demo org</span><span>·</span><span>Fictional data only</span><span>·</span><span>Usage-capped</span></div>
+</div>
+</section>
+
+<section style="padding:32px 0 100px">
+<div class="wrap" style="display:flex;flex-direction:column;gap:32px">
+<div class="demo">
+<div class="beam" aria-hidden="true" data-attr='{"class": "beam {{beamCls}}"}'><svg viewBox="0 0 100 140" width="20" height="28"><path fill="url(#mkL)" d="M50 36A50 50 0 0 0 50 136L50 106A20 20 0 0 1 50 66Z"></path><path fill="url(#mkR)" d="M50 66A20 20 0 0 1 50 106L50 136A50 50 0 0 0 100 86L100 10Q100 5 95 5C70 5 50 14 50 36Z"></path></svg></div>
+
+<div class="dp chatp">
+<div style="display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid rgba(255,255,255,.07)">
+<span style="width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#0A0F1E;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)"><svg viewBox="0 0 100 140" width="14" height="20" aria-hidden="true"><path fill="url(#mkL)" d="M50 36A50 50 0 0 0 50 136L50 106A20 20 0 0 1 50 66Z"></path><path fill="url(#mkR)" d="M50 66A20 20 0 0 1 50 106L50 136A50 50 0 0 0 100 86L100 10Q100 5 95 5C70 5 50 14 50 36Z"></path></svg></span>
+<div style="display:flex;flex-direction:column;gap:2px;flex:1"><span style="font-weight:600;font-size:15px">Deepcloud demo agent</span><span style="font-size:12.5px;color:#8E99AF">Real estate · Agentforce web messaging</span></div>
+<button class="btn btn-ghost btn-sm" data-ev="click:reset">Restart</button>
+</div>
+<div class="msgs noscroll" aria-live="polite">
+<x-if data-if="typing"><div class="dots" style="padding:14px 16px"><i></i><i></i><i></i></div></x-if>
+<x-for data-for="msgs" data-as="m">
+<div class="dbub" data-attr='{"class": "dbub {{m.cls}}"}'><span data-t="m.text"></span><x-if data-if="m.chip"><span class="pill" style="display:flex;width:max-content;margin-top:10px;background:rgba(61,141,255,.16);color:#9CCBFF;box-shadow:inset 0 0 0 1px rgba(61,141,255,.45);padding:7px 12px;font-size:12px"><span data-t="m.chip"></span></span></x-if></div>
+</x-for>
+</div>
+<div class="chips">
+<x-for data-for="chips" data-as="c"><button class="chipb" data-ev="click:c.pick"><span data-t="c.label"></span></button></x-for>
+</div>
+<div class="composer">
+<label class="sr" for="demo-msg">Message the agent</label>
+<input id="demo-msg" type="text" placeholder="Ask about a unit, a payment or a handover…" data-attr='{"value": "{{draft}}"}' data-ev="input:onDraft;keydown:onKey">
+<button class="btn btn-ai" style="min-height:48px" aria-label="Send message" data-ev="click:send"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
+</div>
+</div>
+
+<div class="dp recp">
+<div style="display:flex;justify-content:space-between;align-items:center;padding:16px 24px;border-bottom:1px solid rgba(255,255,255,.07)">
+<span class="mono" style="font-size:12px;color:#8E99AF;letter-spacing:.08em">SALESFORCE RECORD · READ-ONLY MIRROR</span>
+<span class="mono" style="font-size:11px;color:#6F7A90">demo org</span>
+</div>
+<x-if data-if="noRec">
+<div class="empty">
+<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2.5"></rect><path d="M8 8h8M8 12h8M8 16h5"></path></svg>
+<span style="font-size:16px;color:#C3CAD8">No record yet</span>
+<span style="font-size:14px;max-width:300px">Pick a question on the left. The case, lead or request the agent touches appears here as it changes.</span>
+</div>
+</x-if>
+<x-for data-for="recs" data-as="r">
+<x-if data-if="r.active">
+<div class="recin" style="padding:20px 24px 24px;gap:18px">
+<div style="display:flex;flex-direction:column;gap:10px">
+<span class="mono" style="font-size:12px;color:#8E99AF"><span data-t="r.obj"></span></span>
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px"><span class="h" style="font-size:26px"><span data-t="r.title"></span></span><span class="pill" style="color:#05070F;background:linear-gradient(100deg,#FBC04A,#F27A3C 45%,#3D8DFF);font-weight:600;padding:6px 12px;box-shadow:0 0 20px rgba(61,141,255,.5)"><span data-t="r.status"></span></span></div>
+</div>
+<div>
+<x-for data-for="r.fields" data-as="f"><div class="frow"><span><span data-t="f.k"></span></span><span><span data-t="f.v"></span></span></div></x-for>
+</div>
+<div style="display:flex;flex-direction:column;gap:10px">
+<span class="mono" style="font-size:11px;color:#6F7A90;letter-spacing:.1em">ACTIVITY</span>
+<x-for data-for="r.acts" data-as="a"><div class="tl" style="font-size:14px"><i></i><span data-t="a"></span></div></x-for>
+</div>
+<div style="display:flex;flex-direction:column;gap:10px">
+<span class="mono" style="font-size:11px;color:#6F7A90;letter-spacing:.1em">AGENT TRACE</span>
+<div class="trace"><x-for data-for="r.trace" data-as="t"><div class="tr"><span><span data-t="t.k"></span></span><span><span data-t="t.v"></span></span></div></x-for></div>
+</div>
+</div>
+</x-if>
+</x-for>
+</div>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:40px;padding-top:64px">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px">
+<div style="display:flex;flex-direction:column;gap:16px;max-width:720px">
+<span class="eyebrow rv"><i></i>Walkthrough reel</span>
+<h2 class="h rv rv-s" style="font-size:clamp(34px,3.6vw,52px)">Prefer to watch? Sixty seconds, from enquiry to record.</h2>
+</div>
+
+</div>
+<div class="reel-stage">
+<div class="reel">
+<div class="reel-bar" aria-hidden="true"><i></i><i></i><i></i><span class="mono" style="margin-left:12px;font-size:12px;color:#98A3B8"><span class="todo" title="Sample data, replace">yourdomain.ae</span>/demo</span></div>
+<div style="position:relative">
+<div data-picture-slot class="ph" style="width:100%;aspect-ratio:16 / 9;border:0;place-items:end center;padding-bottom:28px">Reel poster frame · 1920 × 1080</div>
+<span class="playb" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l11 7-11 7z" fill="currentColor"></path></svg></span>
+</div>
+</div>
+</div>
+</div>
+<div class="rv rv-z" style="display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:16px 24px;padding:28px;border-radius:22px;background:rgba(255,255,255,.03);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)">
+<span style="font-size:19px;font-weight:600" class="h">Want this on your data?</span>
+<a class="btn btn-ai" href="packages.html">Book a readiness assessment</a>
+</div>
+</div>
+</section>
+</main>
+
+<footer class="foot">
+<div class="wrap" style="display:flex;flex-direction:column;gap:56px">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:48px">
+<div style="display:flex;flex-direction:column;gap:16px;max-width:320px">
+<a class="brand" href="index.html" aria-label="Deepcloud home"><svg viewBox="0 0 100 140" width="20" height="28" aria-hidden="true"><path fill="url(#mkL)" d="M50 36A50 50 0 0 0 50 136L50 106A20 20 0 0 1 50 66Z"></path><path fill="url(#mkR)" d="M50 66A20 20 0 0 1 50 106L50 136A50 50 0 0 0 100 86L100 10Q100 5 95 5C70 5 50 14 50 36Z"></path></svg><span>Deepcloud</span></a>
+<p class="muted" style="margin:0;font-size:14.5px">Salesforce consulting for the UAE &amp; GCC: implementation, Agentforce, integrations and mobile apps. Real estate first.</p>
+</div>
+<div class="fcols" style="flex:1;max-width:780px">
+<div><h4>Services</h4><a href="services.html">Implementation</a><a href="services.html">Integrations</a><a href="services.html">Mobile apps</a><a href="services.html">Portals</a><a href="services.html">Managed services</a><a href="services.html">Talent</a></div>
+<div><h4>Agentforce</h4><a href="agentforce.html">Agent Library</a><a href="demo.html">Live demo</a><a href="packages.html">Readiness</a><a href="index.html">AgentOps</a><a href="index.html">Trust &amp; governance</a></div>
+<div><h4>Company</h4><a href="real-estate.html">Real Estate</a><a href="packages.html">Packages</a><a href="about.html">About &amp; work</a><a href="index.html">Insights</a></div>
+<div><h4>Contact</h4><span><span class="todo" title="Sample data, replace">hello@yourdomain.ae</span></span><span><span class="todo" title="Sample data, replace">+971 4 000 0000</span></span><span><span class="todo" title="Sample data, replace">Office 000, Tower Name, Dubai, UAE</span></span><a href="index.html">LinkedIn</a></div>
+</div>
+</div>
+<div class="mono" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-top:24px;border-top:1px solid rgba(255,255,255,.07);font-size:12px;color:#8A95AB">
+<span>© 2026 Deepcloud · Trade licence <span class="todo" title="Sample data, replace">0000000</span> · <a href="index.html" style="color:#A2ACBE">Privacy (PDPL)</a></span>
+<span>Agentforce and Salesforce are trademarks of Salesforce, Inc.</span>
+</div>
+</div>
+<span class="fword" aria-hidden="true">Deepcloud</span>
+</footer>
+
+<a class="launch" href="demo.html" aria-label="Ask our agent"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path></svg></span><span class="lbl">Ask our agent</span></a>
+<div class="cglow" aria-hidden="true"></div>
+
+</div>
+<script src="dcmini.js"></script>
+<script>
+class Component extends DCLogic {
+  componentDidMount() { this.fxInit(); if (this.pageMount) this.pageMount(); }
+  componentWillUnmount() { this.fxDone(); if (this.pageUnmount) this.pageUnmount(); }
+  renderVals() { return Object.assign({}, this.fxVals(), this.pageVals ? this.pageVals() : {}); }
+  fxInit() {
+    const root = this._root || document.querySelector('.site');
+    if (!root) return;
+    const doc = root.ownerDocument || document;
+    const win = doc.defaultView || window;
+    let reduce = false;
+    try { reduce = win.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+    this._reduce = reduce;
+    const scrolls = doc.documentElement.scrollHeight > win.innerHeight * 1.2;
+    if (reduce || !scrolls || !('IntersectionObserver' in win)) return;
+    root.classList.add('fx-on');
+    const seen = new WeakSet();
+    this._io = new win.IntersectionObserver((ents) => {
+      ents.forEach((en) => {
+        if (en.isIntersecting) { en.target.classList.add('fx-in'); this._io.unobserve(en.target); }
+      });
+    }, { threshold: 0.06, rootMargin: '0px 0px -6% 0px' });
+    const scan = () => {
+      root.querySelectorAll('.rv').forEach((el) => {
+        if (!seen.has(el)) { seen.add(el); this._io.observe(el); }
+      });
+    };
+    scan();
+    if ('MutationObserver' in win) {
+      this._mo = new win.MutationObserver(scan);
+      this._mo.observe(root, { childList: true, subtree: true });
+    }
+  }
+  fxDone() {
+    if (this._io) this._io.disconnect();
+    if (this._mo) this._mo.disconnect();
+  }
+  fxVals() {
+    if (this._fxv) return this._fxv;
+    this._fxv = {
+      rootRef: (el) => { if (el) this._root = el; },
+      fxMove: (e) => {
+        const t = e.target;
+        if (!t || !t.closest || this._reduce) return;
+        const g = this._cg || (this._cg = e.currentTarget.querySelector('.cglow'));
+        if (g) {
+          g.style.opacity = '1';
+          g.style.transform = 'translate(' + (e.clientX - 260) + 'px,' + (e.clientY - 260) + 'px)';
+        }
+        const el = t.closest('.card,.acard,.pcard,.svc,.ref,.qcard,.tile');
+        if (el) {
+          const r = el.getBoundingClientRect();
+          const x = e.clientX - r.left;
+          const y = e.clientY - r.top;
+          const k = Math.min(1, 360 / Math.max(r.width, 1)) * 10;
+          el.style.setProperty('--x', x.toFixed(0) + 'px');
+          el.style.setProperty('--y', y.toFixed(0) + 'px');
+          el.style.setProperty('--ry', ((x / r.width - 0.5) * k).toFixed(2) + 'deg');
+          el.style.setProperty('--rx', ((0.5 - y / r.height) * k).toFixed(2) + 'deg');
+        }
+        const m = t.closest('.mag');
+        if (this._mag && this._mag !== m) { this._mag.style.transform = ''; this._mag = null; }
+        if (m) {
+          const r = m.getBoundingClientRect();
+          const dx = (e.clientX - r.left - r.width / 2) * 0.25;
+          const dy = (e.clientY - r.top - r.height / 2) * 0.35;
+          m.style.transform = 'translate(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px)';
+          this._mag = m;
+        }
+      }
+    };
+    return this._fxv;
+  }
+  pageMount() {
+    this._auto = setTimeout(() => {
+      const st = this.state || {};
+      if (!(st.msgs && st.msgs.length) && !st.typing) this.ask('inst');
+    }, 1800);
+  }
+  pageUnmount() { clearTimeout(this._t); clearTimeout(this._auto); }
+  scenarios() {
+    return {
+      units: {
+        ask: 'Show me 2-bed units under AED 1.5M',
+        reply: 'I found 3 two-bed units under AED 1.5M at Harbour Point. Best match: C‑0807, 1,240 sq ft with a sea view, at AED 1.42M. Shall I book a viewing?',
+        chip: 'Book a viewing →',
+        rec: { obj: 'LEAD · LD‑88231', title: 'Website enquiry', status: 'Qualified',
+          fields: [['Interest', '2-bed · under AED 1.5M'], ['Matches', '3 units · Harbour Point'], ['Best match', 'C‑0807 · AED 1.42M'], ['Next step', 'Viewing offered']],
+          acts: ['Lead created by agent', 'Live inventory checked · 3 matches', 'Viewing slots offered'],
+          trace: [['TOPIC', 'Unit enquiry'], ['ACTION', 'Search_Inventory'], ['GROUNDING', 'Live inventory'], ['HAND-OFF', 'Not needed']] }
+      },
+      inst: {
+        ask: "What's my next instalment?",
+        reply: 'Your next instalment for Unit B‑1204 is AED 48,750, due 1 Jan 2027. You can pay now with this secure link.',
+        chip: 'Pay AED 48,750 →',
+        rec: { obj: 'CASE · CS‑20417', title: 'Instalment enquiry', status: 'Handled by Agent',
+          fields: [['Contact', 'Sara A.'], ['Unit', 'B‑1204 · Harbour Point'], ['Next due', 'AED 48,750 · 1 Jan 2027'], ['Pay link', 'Sent']],
+          acts: ['Case logged by agent', 'Schedule read from ERP', 'Payment link sent'],
+          trace: [['TOPIC', 'Payments'], ['ACTION', 'Get_Payment_Schedule'], ['GUARDRAIL', 'Personal data masked'], ['HAND-OFF', 'Not needed']] }
+      },
+      hand: {
+        ask: 'Book my handover',
+        reply: "Good news: payments and documents for B‑1204 are complete, so you're ready for handover. I have Tue 12 Jan at 10:00 or Wed 13 Jan at 14:00. Which suits you?",
+        chip: '',
+        rec: { obj: 'HANDOVER · HO‑5512', title: 'Handover appointment', status: 'Ready',
+          fields: [['Unit', 'B‑1204'], ['Payments', 'Complete'], ['Documents', 'Complete'], ['Slots offered', 'Tue 12 Jan · Wed 13 Jan']],
+          acts: ['Readiness checked by agent', 'Two slots offered'],
+          trace: [['TOPIC', 'Handover'], ['ACTION', 'Check_Readiness'], ['ACTION', 'Get_Slots'], ['HAND-OFF', 'Not needed']] }
+      },
+      resale: {
+        ask: 'How do I resell my unit?',
+        reply: "Selling B‑1204 takes three steps: request the NOC, upload the buyer's ID and signed MOU, and settle any dues. I've opened resale request RS‑3310 and sent you the checklist.",
+        chip: 'View checklist →',
+        rec: { obj: 'RESALE · RS‑3310', title: 'Resale request', status: 'Documents pending',
+          fields: [['Unit', 'B‑1204'], ['Seller', 'Sara A.'], ['NOC', 'Requested'], ['Checklist', '2 of 4 received']],
+          acts: ['Resale request created by agent', 'NOC requested', 'Checklist sent to seller'],
+          trace: [['TOPIC', 'Resale & NOC'], ['ACTION', 'Create_Resale_Request'], ['GROUNDING', 'Unit status'], ['HAND-OFF', 'On dispute or legal hold']] }
+      }
+    };
+  }
+  ask(key, text) {
+    const st = this.state || {};
+    if (st.typing) return;
+    const sc = this.scenarios();
+    const q = key ? sc[key].ask : text;
+    if (!q || !q.trim()) return;
+    const msgs = (st.msgs || []).concat([{ who: 'me', text: q }]);
+    this.setState({ msgs: msgs, typing: true, draft: '' });
+    clearTimeout(this._t);
+    this._t = setTimeout(() => {
+      const cur = this.state || {};
+      const reply = key
+        ? { who: 'ai', text: sc[key].reply, chip: sc[key].chip }
+        : { who: 'ai', text: "This preview is scripted for the four suggested questions. Book a readiness call and we'll show you an agent running on your own data." };
+      this.setState({ msgs: (cur.msgs || []).concat([reply]), typing: false, scen: key || cur.scen || null });
+    }, 1300);
+  }
+  pageVals() {
+    const st = this.state || {};
+    const sc = this.scenarios();
+    const base = [{ who: 'ai', text: "Hi, I'm the Deepcloud demo agent. Ask me about a (fictional) apartment, a payment plan, a handover or a resale." }];
+    const all = base.concat(st.msgs || []);
+    const msgs = all.map((m) => ({ text: m.text, chip: m.chip || '', cls: m.who === 'me' ? 'd-me' : 'd-ai' })).reverse();
+    const chipKeys = [['units', 'Show me 2-bed units under AED 1.5M'], ['inst', "What's my next instalment?"], ['hand', 'Book my handover'], ['resale', 'How do I resell my unit?']];
+    const recs = Object.keys(sc).map((k) => {
+      const r = sc[k].rec;
+      return { active: st.scen === k, obj: r.obj, title: r.title, status: r.status,
+        fields: r.fields.map((f) => ({ k: f[0], v: f[1] })), acts: r.acts,
+        trace: r.trace.map((t) => ({ k: t[0], v: t[1] })) };
+    });
+    return {
+      msgs: msgs,
+      typing: !!st.typing,
+      beamCls: st.typing ? 'busy' : '',
+      chips: chipKeys.map((c) => ({ label: c[1], pick: () => this.ask(c[0]) })),
+      recs: recs,
+      noRec: !st.scen,
+      draft: st.draft || '',
+      onDraft: (e) => this.setState({ draft: e.target.value }),
+      onKey: (e) => { if (e.key === 'Enter') { e.preventDefault(); this.ask(null, (this.state && this.state.draft) || ''); } },
+      send: () => this.ask(null, (this.state && this.state.draft) || ''),
+      reset: () => { clearTimeout(this._t); this.setState({ msgs: [], typing: false, scen: null, draft: '' }); }
+    };
+  }
+}
+new Component()._boot(document.querySelector('.site'));
+</script>
+</body>
+</html>
